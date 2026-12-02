@@ -898,3 +898,10 @@
         height: min(280px, 40vh);
     }
 }
+
+
+/* Selected individual portraits: equal space on both sides, no cropping. */
+.family-album-left.is-individual .family-group-photo img.family-photo-centered {
+    margin-inline: auto;
+    object-position: center;
+}

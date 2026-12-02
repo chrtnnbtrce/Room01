@@ -491,6 +491,9 @@
             : (practice ? (data.favoriteMemory || "") : "Returning to Bohol, where we once lived, brought back our happiest memories and made our bond even more meaningful.");
 
         detail.classList.toggle("is-individual", Boolean(member));
+        // Center only the five requested recovered-album portraits.
+        image.classList.toggle("family-photo-centered",
+            ["argie", "chester", "caeden", "argeus", "argaea"].includes(member?.id));
         $("familyGroupPhotoCaption").textContent = caption;
         $("familyMemoryLabel").textContent = member ? "WHY THEY ARE SPECIAL TO ME" : "A MEMORY I TREASURE";
         $("familyMemoryTitle").textContent = member ? member.name : "Back to Bohol";
