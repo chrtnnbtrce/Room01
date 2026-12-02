@@ -3,6 +3,45 @@
     const game = window.Room01Game;
     const $ = window.Room01Utils.byId;
     const stage = $('endingStage');
+    const doorway = $('endingDoorway'), leaf = $('endingDoorLeaf');
+    const spill = stage.querySelector('.ending-spill');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    // Project the wooden panel into a four-corner perspective plane.
+    // The two right-hand hinge points never move.
+    const sourceWidth = 1672, sourceHeight = 941;
+    const closed = [[788, 178], [943, 213], [941, 694], [788, 729]];
+    function projectDoor(progress) {
+        doorway.classList.toggle('is-opening', progress > 0);
+        spill.style.opacity = String(progress * .8);
+        if (progress <= 0) return;
+        const w = stage.clientWidth, h = stage.clientHeight;
+        if (!w || !h) return;
+        const eased = progress * progress * (3 - 2 * progress);
+        const angle = eased * 83 * Math.PI / 180;
+        const depth = 1 + .24 * Math.sin(angle);
+        const reach = Math.cos(angle) / depth;
+        const [tl, tr, br, bl] = closed;
+        const mid = (tl[1] + bl[1]) / 2;
+        const top = mid + (tl[1] - mid) / depth;
+        const bottom = mid + (bl[1] - mid) / depth;
+        const q = [[tr[0] + (tl[0] - tr[0]) * reach, top + (tr[1] - tl[1]) * (1 - Math.cos(angle)) * .12], tr, br,
+        [br[0] + (bl[0] - br[0]) * reach, bottom + (br[1] - bl[1]) * (1 - Math.cos(angle)) * .12]]
+            .map(([x, y]) => [x * w / sourceWidth, y * h / sourceHeight]);
+        const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q;
+        const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2;
+        const sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3;
+        const den = dx1 * dy2 - dx2 * dy1;
+        if (Math.abs(den) < .000001) return;
+        const g = (sx * dy2 - dx2 * sy) / den, k = (dx1 * sy - sx * dy1) / den;
+        const a = x1 - x0 + g * x1, b = x3 - x0 + k * x3;
+        const d = y1 - y0 + g * y1, e = y3 - y0 + k * y3;
+        leaf.style.transform = `matrix3d(${a / w},${d / w},0,${g / w},${b / h},${e / h},0,${k / h},0,0,1,0,${x0},${y0},0,1)`;
+    }
+    function drawDoor() {
+        let progress = Math.max(0, Math.min(1, (elapsed - 8500) / 3500));
+        if (reducedMotion.matches && progress > 0) progress = 1;
+        projectDoor(progress);
+    }
     const cues = [
         { at: 0, phase: 0, text: 'You came here as a stranger, surrounded by pieces of a story you did not yet know.' },
         { at: 4000, phase: 1, text: 'You found the memories behind my family, the people I love, the places I have been, and the person I have become.' },
@@ -54,6 +93,7 @@
         let next = 0;
         for (let i = 1; i < cues.length; i++) if (elapsed >= cues[i].at) next = i;
         if (next !== cue) { cue = next; stage.dataset.phase = String(cues[cue].phase); $('endingLine').textContent = cues[cue].text; }
+        drawDoor();
         $('endingProgress').style.width = `${Math.min(100, elapsed / duration * 100)}%`;
     }
     function tick(now) {
@@ -82,6 +122,8 @@
             $('endingPause').textContent = 'Pause'; frame = requestAnimationFrame(tick);
         }
     }
+    window.addEventListener('resize', () => { if (running) drawDoor(); });
+    reducedMotion.addEventListener('change', () => { if (running) drawDoor(); });
     $('endingPause').addEventListener('click', togglePause);
     $('endingSkip').addEventListener('click', complete);
     $('endingReplay').addEventListener('click', start);

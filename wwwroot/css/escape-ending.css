@@ -90,71 +90,82 @@ html, body {
     isolation: isolate
 }
 
-.ending-camera, .ending-room, .ending-doorway, .ending-spill, .ending-vignette, .ending-fade {
+/* The doorway is a fixed opening in the original room image. Only the
+   wooden leaf moves; the jamb, chair and desk stay in the foreground. */
+.ending-camera, .ending-room, .ending-doorway, .ending-spill, .ending-vignette {
     position: absolute;
     inset: 0;
-    pointer-events: none
+    pointer-events: none;
 }
 
 .ending-camera {
     transform-origin: 52% 48%;
-    transition: transform 3.2s ease-in-out
+    transition: transform 3.2s ease-in-out;
 }
 
 .ending-room {
-    background: url('../images/explore-room-bg.png') center/100% 100% no-repeat
+    background: url('../images/explore-room-bg.png') center/100% 100% no-repeat;
 }
-/* Trace the existing doorway, including the foreground chair/desk boundary. */
+
 .ending-doorway {
-    clip-path: polygon(47.1% 18.5%,56.5% 21%,56.5% 74.5%,48.8% 76.9%,48.8% 62%,47.3% 62%,47.3% 47%);
-    overflow: hidden
+    visibility: hidden;
+    overflow: hidden;
+    /* Coordinates measured on the original 1672 x 941 room photograph. */
+    clip-path: polygon(47.13% 18.92%,56.40% 22.64%,56.28% 73.75%,48.74% 76.73%,48.74% 63.76%,49.58% 63.34%,49.58% 61.85%,46.77% 61.10%,47.31% 56.32%,47.37% 46.97%,47.13% 45.70%);
 }
+
+    .ending-doorway.is-opening {
+        visibility: visible;
+    }
 
 .ending-light {
     position: absolute;
-    inset: 17% 43.2% 22% 46.9%;
-    transform: scaleX(0);
-    transform-origin: right center;
-    transition: transform 3.1s cubic-bezier(.25,.7,.3,1);
-    background: linear-gradient(90deg,#c48b4b,#ffe6a8 24%,#fff8df 77%,#d8a66a);
-    box-shadow: 0 0 24px #ffdc8d
+    inset: 18.7% 43.5% 22.3% 47%;
+    background: linear-gradient(180deg, #e8c895 0%, #ffe8b5 62%, #d3a16a 75%, #8e5b31 100%);
+    box-shadow: inset 5px 0 10px #65442277, inset -5px 0 9px #4b2e1977, inset 0 6px 8px #53351c88;
+}
+
+    .ending-light::after {
+        content: '';
+        position: absolute;
+        inset: 73% 0 0;
+        background: linear-gradient(155deg,#a56d40,#ecc18a 65%,#926039);
+        clip-path: polygon(0 0,100% 10%,100% 100%,0 100%);
+    }
+
+.ending-door-leaf {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: fill;
+    transform-origin: 0 0;
+    user-select: none;
+    will-change: transform;
 }
 
 .ending-spill {
     opacity: 0;
-    transition: opacity 3.3s;
-    background: radial-gradient(ellipse at 53% 46%,#ffd99688 0, #eeb67138 15%,transparent 42%),radial-gradient(ellipse at 54% 81%,#f4ba7655,transparent 36%);
-    mix-blend-mode: screen
+    background: radial-gradient(ellipse at 53% 46%,#ffd99644 0,#eeb67120 15%,transparent 40%),radial-gradient(ellipse at 54% 81%,#f4ba7644,transparent 30%);
+    mix-blend-mode: screen;
 }
 
 .ending-vignette {
-    background: radial-gradient(ellipse at 52% 48%,transparent 25%,#0805039e 100%)
+    background: radial-gradient(ellipse at 52% 48%,transparent 25%,#0805039e 100%);
 }
 
-.ending-fade {
-    background: #fff0c9;
-    opacity: 0;
-    transition: opacity 2.2s ease
+.ending-stage[data-phase="1"] .ending-camera,
+.ending-stage[data-phase="2"] .ending-camera {
+    transform: scale(1.16);
 }
-
-.ending-stage[data-phase="1"] .ending-camera, .ending-stage[data-phase="2"] .ending-camera, .ending-stage[data-phase="3"] .ending-camera {
-    transform: scale(1.16)
-}
-
-.ending-stage[data-phase="2"] .ending-light, .ending-stage[data-phase="3"] .ending-light {
-    transform: scaleX(1)
-}
-
-.ending-stage[data-phase="2"] .ending-spill, .ending-stage[data-phase="3"] .ending-spill {
-    opacity: 1
-}
-
-.ending-stage[data-phase="3"] .ending-fade {
-    opacity: 1
+/* Finish with the door visibly open, rather than fading it into white. */
+.ending-stage[data-phase="3"] .ending-camera {
+    transform: scale(1.24);
 }
 
 .ending-stage.ending-reset * {
-    transition: none !important
+    transition: none !important;
 }
 
 .ending-dialogue {

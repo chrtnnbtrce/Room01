@@ -20,8 +20,15 @@
     <section id="endingFilm" class="ending-panel" hidden>
         <header class="ending-heading"><small>THE FINAL CHAPTER</small><h1>Beyond the Door</h1><p>Every memory has led you here.</p></header>
         <div id="endingStage" class="ending-stage" data-phase="0" aria-hidden="true">
-            <div class="ending-camera"><div class="ending-room"></div><div class="ending-doorway"><div class="ending-light"></div></div><div class="ending-spill"></div></div>
-            <div class="ending-vignette"></div><div class="ending-fade"></div>
+            <div class="ending-camera">
+                <div class="ending-room"></div>
+                <div class="ending-doorway" id="endingDoorway">
+                    <div class="ending-light"></div>
+                    <img id="endingDoorLeaf" class="ending-door-leaf" src="~/images/ending-door-leaf.jpg" asp-append-version="true" alt="" draggable="false" />
+                </div>
+                <div class="ending-spill"></div>
+            </div>
+            <div class="ending-vignette"></div>
         </div>
         <div class="ending-dialogue" aria-live="polite" aria-atomic="true"><small>UNKNOWN VOICE</small><p id="endingLine"></p></div>
         <div class="ending-progress" aria-hidden="true"><span id="endingProgress"></span></div>
