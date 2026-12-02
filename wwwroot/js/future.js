@@ -9,6 +9,8 @@
         return;
     }
     const photoBase = new URL('../images/future/', document.currentScript.src);
+    const sculptureBase = new URL('sculptures/', photoBase);
+    const sculptureIds = new Set(['career', 'world', 'japan', 'canada', 'family', 'decade']);
     const binary = letter => letter.charCodeAt(0).toString(2).padStart(8, '0');
     const node = window.Room01Utils.element;
     const paths = {
@@ -157,9 +159,16 @@
             const card = node('button', 'fut-card');
             card.type = 'button';
             card.setAttribute('aria-label', 'Explore ' + d.label);
-            const frame = node('span', 'fut-gold-frame');
-            frame.append(makePhoto(d));
-            card.append(node('span', 'fut-picture-light'), frame, node('strong', '', d.label), node('small', '', 'SOMEDAY · ' + String(i + 1).padStart(2, '0')));
+            const sculpture = node('span', 'fut-sculpture');
+            sculpture.append(icon(d.icon));
+            if (sculptureIds.has(d.id)) {
+                const img = node('img', 'fut-sculpture-image');
+                img.alt = '';
+                img.draggable = false;
+                img.addEventListener('load', () => sculpture.replaceChildren(img), { once: true });
+                img.src = new URL(d.id + '.png', sculptureBase).href;
+            }
+            card.append(sculpture, node('strong', '', d.label));
             card.addEventListener('click', () => chooseDream(i));
             $('futCards').append(card);
         });
