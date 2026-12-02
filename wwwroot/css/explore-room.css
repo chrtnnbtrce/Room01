@@ -864,3 +864,85 @@ a.room-hotspot {
         min-width: 0;
         min-height: 0;
     }
+
+
+/* REAL MEMORY PHOTOGRAPHS — anchored to the same stage as the hotspots. */
+.room-photo-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    user-select: none;
+}
+
+    .room-photo-layer img {
+        position: absolute;
+        display: block;
+        object-fit: cover;
+        filter: brightness(.85) saturate(.88) sepia(.09);
+        pointer-events: none;
+    }
+
+.room-photo-about {
+    left: 42.75000%;
+    top: 37.18519%;
+    width: 1.83333%;
+    height: 5.33333%;
+    object-position: 50% 36%;
+    clip-path: polygon(0.000% 0.000%, 100.000% 2.778%, 100.000% 100.000%, 0.000% 94.444%);
+}
+
+.room-photo-family {
+    left: 33.00000%;
+    top: 35.85185%;
+    width: 4.25000%;
+    height: 8.00000%;
+    object-position: 50% 46%;
+    clip-path: polygon(0.000% 0.000%, 100.000% 7.407%, 100.000% 100.000%, 0.000% 96.296%);
+}
+
+.room-photo-suitor {
+    left: 39.25000%;
+    top: 24.29630%;
+    width: 4.58333%;
+    height: 8.44444%;
+    object-position: 50% 36%;
+    clip-path: polygon(0.000% 0.000%, 100.000% 10.526%, 100.000% 100.000%, 0.000% 91.228%);
+}
+
+.room-photo-travel-bohol {
+    left: 21.58333%;
+    top: 32.88889%;
+    width: 4.00000%;
+    height: 5.92593%;
+    object-position: 50% 45%;
+    clip-path: polygon(0.000% 0.000%, 97.917% 2.500%, 100.000% 100.000%, 2.083% 100.000%);
+}
+
+.room-photo-travel-anjo {
+    left: 26.58333%;
+    top: 34.07407%;
+    width: 3.50000%;
+    height: 6.07407%;
+    object-position: 50% 50%;
+    clip-path: polygon(2.381% 0.000%, 100.000% 12.195%, 95.238% 100.000%, 0.000% 82.927%);
+}
+
+.room-photo-travel-cordova {
+    left: 39.33333%;
+    top: 37.03704%;
+    width: 1.83333%;
+    height: 3.55556%;
+    object-position: 50% 25%;
+    clip-path: polygon(0.000% 0.000%, 100.000% 8.333%, 100.000% 100.000%, 0.000% 95.833%);
+}
+
+.room-photo-travel-extra {
+    left: 39.33333%;
+    top: 41.18519%;
+    width: 1.83333%;
+    height: 3.70370%;
+    object-position: 50% 76%;
+    clip-path: polygon(0.000% 0.000%, 100.000% 4.000%, 100.000% 100.000%, 0.000% 96.000%);
+}
