@@ -1,0 +1,175 @@
+﻿@page
+@model IndexModel
+
+@{
+    Layout = "_GameLayout";
+    ViewData["GameFontSet"] = "full";
+    ViewData["GamePreconnect"] = true;
+    ViewData["GameBodyClass"] = "dynamic-menu-page";
+    ViewData["Title"] = "ROOM 01 - Behind My Story";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/how-to-play.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/settings.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dynamic-main-menu.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/credits.css" asp-append-version="true" />
+}
+
+<main class="main-menu">
+
+    <!-- Bedroom Background -->
+    <div class="menu-background"></div>
+
+    <!-- Dark Overlay -->
+    <div class="menu-overlay"></div>
+
+    <!-- Main Menu Content -->
+    <section class="menu-content">
+
+        <!-- Game Title -->
+        <div class="game-heading">
+
+            <h1 class="game-title">
+                ROOM <span>01</span>
+            </h1>
+
+            <h2 class="game-subtitle">
+                Behind My Story
+            </h2>
+
+            <div class="title-underline"></div>
+
+            <p class="game-tagline">
+                An Interactive Personal Experience
+            </p>
+
+        </div>
+        <section id="menuSaveSummary" class="menu-save-summary" aria-label="Saved game progress" hidden>
+            <p id="menuSaveStatus" class="menu-save-status">SAVED PROGRESS FOUND</p>
+            <div class="menu-save-count"><strong id="menuMemoryCount">0 / 7</strong><span>MEMORIES RECOVERED</span></div>
+            <progress id="menuSaveProgress" value="0" max="7" aria-label="Memories recovered"></progress>
+            <p id="menuNextObjective" class="menu-next-objective"></p>
+            <p id="menuPlayTime" class="menu-play-time"></p>
+        </section>
+        <!-- Main Menu Buttons -->
+        <div class="menu-buttons">
+
+            <a asp-page="/PersonalProfile" class="menu-button start-button" id="menuProfileBtn" hidden>
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="12" cy="9" r="3" /><path d="M6 19v-2a6 6 0 0 1 12 0v2" /></svg>
+                <span>VIEW PERSONAL PROFILE</span>
+            </a>
+            <a asp-page="/ExploreRoom" class="menu-button start-button" id="menuContinueBtn" hidden>
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3L21 12L5 21Z" fill="currentColor" /></svg>
+                <span id="menuContinueLabel">CONTINUE GAME</span>
+            </a>
+            <button type="button" class="menu-button" id="menuNewGameBtn" hidden>
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7" /></svg>
+                <span>NEW GAME</span>
+            </button>
+            <!-- Start Game -->
+            <a asp-page="/Introduction"
+               class="menu-button start-button"
+               id="startGameBtn">
+
+                <svg class="menu-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <path d="M5 3L21 12L5 21Z"
+                          fill="currentColor" />
+
+                </svg>
+
+                <span>START GAME</span>
+
+            </a>
+
+            <!-- How to Play -->
+            <button type="button"
+                    class="menu-button"
+                    id="howToPlayBtn">
+
+                <svg class="menu-icon" viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     aria-hidden="true">
+
+                    <path d="M12 5C8 2 4 3 2 4V20
+                    C6 18 9 19 12 21
+                    C15 19 18 18 22 20V4
+                    C20 3 16 2 12 5Z" />
+
+                    <path d="M12 5V21M5 7L9 8M5 11L9 12
+                    M15 8L19 7M15 12L19 11" />
+
+                </svg>
+
+                <span>HOW TO PLAY</span>
+
+            </button>
+
+            <!-- Settings -->
+            <button type="button"
+                    class="menu-button"
+                    id="settingsBtn">
+
+                <svg class="menu-icon" viewBox="0 0 24 24"
+                     fill="currentColor"
+                     aria-hidden="true">
+
+                    <path d="M10 1H14L15 4L18 3L21 6
+                    L20 9L23 10V14L20 15L21 18
+                    L18 21L15 20L14 23H10
+                    L9 20L6 21L3 18L4 15L1 14
+                    V10L4 9L3 6L6 3L9 4Z" />
+
+                    <circle cx="12" cy="12" r="4"
+                            fill="#d8b784" />
+
+                </svg>
+
+                <span>SETTINGS</span>
+
+            </button>
+
+            <button type="button" class="menu-button" id="creditsBtn" aria-haspopup="dialog">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="5" y="3" width="14" height="18" rx="2" />
+                    <path d="M8 7h8M8 11h8M8 15h5" />
+                </svg>
+                <span>CREDITS</span>
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<dialog id="menuNewGameDialog" class="menu-new-dialog" aria-labelledby="menuNewTitle" aria-describedby="menuNewDescription">
+    <p class="menu-dialog-kicker">ROOM 01 / NEW GAME</p>
+    <h2 id="menuNewTitle">Begin Again?</h2>
+    <p id="menuNewDescription">Starting a new game will erase your recovered memories, collected components, assembly progress, playing time and escape completion in this browser. Your audio and display settings will stay the same.</p>
+    <div class="menu-dialog-actions">
+        <button type="button" id="menuCancelNew" autofocus>KEEP MY PROGRESS</button>
+        <button type="button" id="menuConfirmNew">START NEW GAME</button>
+    </div>
+</dialog>
+
+<!-- How to Play Partial View -->
+<partial name="_HowToPlay" />
+<partial name="_Settings" />
+<partial name="_Credits" />
+
+@section BeforeAudio {
+    <script src="~/js/how-to-play.js" asp-append-version="true"></script>
+    <script src="~/js/game-state.js" asp-append-version="true"></script>
+    <script src="~/js/settings.js" asp-append-version="true"></script>
+}
+
+@section Scripts {
+    <script src="~/js/dynamic-main-menu.js" asp-append-version="true"></script>
+    <script src="~/js/credits.js" asp-append-version="true"></script>
+}

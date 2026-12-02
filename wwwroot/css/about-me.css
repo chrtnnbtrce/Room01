@@ -1,0 +1,675 @@
+﻿/* ==============================
+   ABOUT ME - MISSION SCENE
+============================== */
+
+.about-scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    background: linear-gradient( rgba(10, 7, 4, 0.78), rgba(10, 7, 4, 0.88) ), url('../images/explore-room-bg.png') center / cover fixed;
+    color: #dfc5a2;
+    padding-bottom: 30px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ==============================
+   TOP NAVIGATION
+============================== */
+
+.about-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 35px;
+    font-family: 'Cinzel', Georgia, serif;
+    border-bottom: 1px solid #765638;
+    background: rgba(27, 19, 12, 0.85);
+}
+
+.about-back {
+    color: #d6b78c;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+    .about-back:hover {
+        color: #f1ddbb;
+        text-decoration: underline;
+    }
+
+.mission-number {
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+/* ==============================
+   MAIN MISSION PANEL
+============================== */
+
+.about-panel {
+    width: min(1050px, 94%);
+    margin: 30px auto;
+    padding: 28px 35px;
+    background: repeating-linear-gradient( 115deg, rgba(255, 255, 255, 0.012), transparent 2px, transparent 5px ), radial-gradient( ellipse at top left, #46301d, #241a12 55%, #18120d );
+    border: 3px solid #88633e;
+    outline: 1px solid #c2a079;
+    outline-offset: -9px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* ==============================
+   PARCHMENT HEADER
+============================== */
+
+.about-header {
+    width: 65%;
+    margin: 0 auto 28px;
+    padding: 15px 20px;
+    text-align: center;
+    background: radial-gradient( ellipse at center, #e5c9a0, #b68d5d );
+    color: #302014;
+    clip-path: polygon( 2% 2%, 20% 0%, 40% 3%, 60% 0%, 80% 2%, 98% 0%, 97% 25%, 100% 50%, 97% 75%, 98% 98%, 80% 96%, 60% 100%, 40% 97%, 20% 100%, 2% 98%, 3% 75%, 0% 50%, 3% 25% );
+}
+
+    .about-header h1 {
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: clamp(27px, 3vw, 42px);
+    }
+
+    .about-header p {
+        margin-top: 5px;
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+/* ==============================
+   PUZZLE LAYOUT
+============================== */
+
+.puzzle-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 35px;
+    align-items: center;
+}
+
+/* ==============================
+   PUZZLE FRAME
+============================== */
+
+.puzzle-frame {
+    padding: 12px;
+    background: #15100b;
+    border: 3px solid #8c6844;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 0 12px #000;
+}
+
+.puzzle-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 3px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #100c08;
+}
+
+/* ==============================
+   PHOTO PUZZLE PIECES
+============================== */
+
+.puzzle-piece {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    border: 1px solid #8d704c;
+    background-color: #302218;
+    background-size: 300% 300%;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    transition: filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+    .puzzle-piece:hover {
+        filter: brightness(1.12);
+    }
+
+    .puzzle-piece.selected {
+        z-index: 2;
+        box-shadow: inset 0 0 0 3px #efd09a;
+    }
+
+    .puzzle-piece:focus-visible {
+        z-index: 3;
+        outline: 3px solid #fff0d0;
+        outline-offset: -4px;
+    }
+
+/* ==============================
+   MISSION INFORMATION
+============================== */
+
+.memory-label {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #b69b77;
+}
+
+.puzzle-information h2 {
+    margin: 12px 0;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 26px;
+    color: #e1c29a;
+}
+
+.puzzle-instruction {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #d6c4ab;
+    margin-bottom: 22px;
+}
+
+/* ==============================
+   PUZZLE STATISTICS
+============================== */
+
+.puzzle-stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-top: 1px solid #61472f;
+}
+
+    .puzzle-stat span {
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .puzzle-stat strong {
+        font-family: Georgia, serif;
+        font-size: 24px;
+        color: #dfbd8b;
+    }
+
+.puzzle-progress {
+    width: 100%;
+    height: 8px;
+    background: #110d09;
+    border: 1px solid #765638;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#puzzleProgressFill {
+    height: 100%;
+    width: 0%;
+    background: #c2a071;
+    transition: width 0.3s ease;
+}
+
+#puzzleStatus {
+    min-height: 36px;
+    margin-top: 12px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-style: italic;
+    color: #cbb18d;
+}
+
+.shuffle-button {
+    width: 100%;
+    max-width: 270px;
+    min-height: 48px;
+    margin: 15px auto 0;
+    font-size: 16px;
+}
+
+    .shuffle-button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+/* ==============================
+   LOCKED MISSION REWARD
+============================== */
+
+.locked-reward {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 25px;
+    padding: 18px;
+    border: 1px solid #765638;
+    background: rgba(12, 9, 6, 0.35);
+}
+
+    .locked-reward svg {
+        width: 32px;
+        height: 32px;
+        color: #a78b67;
+    }
+
+    .locked-reward span,
+    .reward-card span {
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .locked-reward h3 {
+        margin-top: 4px;
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 18px;
+    }
+
+/* ==============================
+   MISSION SUCCESS
+============================== */
+
+.success-section {
+    animation: memoryReveal 0.6s ease-out both;
+}
+
+.success-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+    .success-heading p {
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 12px;
+        letter-spacing: 4px;
+        color: #a9bf91;
+    }
+
+    .success-heading h2 {
+        margin-top: 5px;
+        font-family: 'Allura', cursive;
+        font-size: 52px;
+        font-weight: 400;
+        color: #e3c49b;
+    }
+
+/* ==============================
+   PERSONAL PROFILE
+============================== */
+
+.profile-photo {
+    padding: 12px 12px 5px;
+    background: #ddc9aa;
+    transform: rotate(-3deg);
+    box-shadow: 4px 7px 15px rgba(0, 0, 0, 0.45);
+}
+
+    .profile-photo img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+    }
+
+    .profile-photo figcaption {
+        margin-top: 8px;
+        text-align: center;
+        font-family: 'Allura', cursive;
+        font-size: 30px;
+        color: #382518;
+    }
+
+/* ==============================
+   CPU REWARD CARD
+============================== */
+
+.reward-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin: 28px 0 20px;
+    padding: 20px;
+    background: #263128;
+    border: 1px solid #849c72;
+    color: #d4e4be;
+}
+
+.cpu-reward-icon {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+}
+
+.reward-card h3 {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 22px;
+    margin: 5px 0;
+}
+
+.reward-card p {
+    font-family: Georgia, serif;
+    font-size: 14px;
+}
+
+.mission-return {
+    width: 340px;
+    max-width: 100%;
+    margin: auto;
+    text-decoration: none;
+    font-size: 17px;
+}
+
+/* ==============================
+   ANIMATIONS
+============================== */
+
+@keyframes memoryReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+
+    .about-hud {
+        padding: 15px;
+    }
+
+    .mission-number {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .about-panel {
+        padding: 22px 18px;
+        margin: 18px auto;
+    }
+
+    .about-header {
+        width: 95%;
+    }
+
+        .about-header p {
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+    .puzzle-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .puzzle-frame {
+        width: 100%;
+        max-width: 450px;
+        margin: auto;
+    }
+
+    .profile-photo {
+        width: 75%;
+        max-width: 300px;
+        margin: auto;
+    }
+
+    .reward-card {
+        gap: 15px;
+    }
+
+    .cpu-reward-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .reward-card h3 {
+        font-size: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .success-section {
+        animation: none;
+    }
+
+    .puzzle-piece,
+    #puzzleProgressFill {
+        transition: none;
+    }
+}
+
+/* Compact recovered memory — only active after the puzzle is completed. */
+.about-scene:has(#successSection:not([hidden])) {
+    padding-bottom: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+    .about-scene:has(#successSection:not([hidden])) .about-hud {
+        flex: 0 0 auto;
+    }
+
+.about-panel:has(#successSection:not([hidden])) {
+    width: min(1000px, 94%);
+    margin: auto;
+    padding: clamp(18px, 3vh, 30px) clamp(20px, 3vw, 36px);
+    flex: 0 0 auto;
+}
+
+    .about-panel:has(#successSection:not([hidden])) > .about-header {
+        display: none;
+    }
+
+.memory-heading {
+    margin: 0 0 16px;
+}
+
+    .memory-heading h2 {
+        font-size: clamp(36px, 5vh, 54px);
+        line-height: 1.12;
+    }
+
+        .memory-heading h2:focus {
+            outline: none;
+        }
+
+.memory-profile {
+    display: grid;
+    grid-template-columns: minmax(0, .75fr) minmax(0, 1.6fr);
+    align-items: center;
+    gap: clamp(20px, 3vw, 36px);
+}
+
+    .memory-profile .profile-photo {
+        width: min(100%, 265px);
+        margin: 4px auto;
+        padding: 9px 9px 5px;
+        transform: rotate(-2deg);
+    }
+
+        .memory-profile .profile-photo img {
+            aspect-ratio: 1;
+            object-fit: contain;
+            background: #a88b67;
+        }
+
+        .memory-profile .profile-photo figcaption {
+            font-size: clamp(19px, 2.6vh, 27px);
+            line-height: 1.15;
+            margin-top: 5px;
+        }
+
+.memory-paper {
+    min-width: 0;
+    padding: clamp(16px, 2.5vh, 24px) clamp(16px, 2vw, 26px);
+    background: radial-gradient(ellipse at 35% 20%, #ead2ad, #c8a476);
+    color: #302014;
+    border: 1px solid #a57e4e;
+    font: 15px/1.45 Georgia, serif;
+}
+
+.memory-identity {
+    border-bottom: 1px solid #a58054;
+    padding-bottom: 9px;
+}
+
+    .memory-identity > span {
+        font: 600 10px/1.4 'Cinzel', Georgia, serif;
+        letter-spacing: 2px;
+        color: #72502e;
+    }
+
+    .memory-identity h3 {
+        font: 600 clamp(18px, 2vw, 25px)/1.25 'Cinzel', Georgia, serif;
+        margin: 4px 0;
+        overflow-wrap: anywhere;
+    }
+
+    .memory-identity p {
+        color: #68472f;
+        font-size: 14px;
+    }
+
+.memory-intro {
+    margin: 10px 0;
+}
+
+.memory-facts {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 7px 12px;
+}
+
+    .memory-facts dt {
+        font-weight: bold;
+        color: #634326;
+    }
+
+    .memory-facts dd {
+        margin: 0;
+    }
+
+.memory-motto {
+    border-top: 1px solid #a58054;
+    margin-top: 12px;
+    padding-top: 9px;
+    text-align: center;
+    font: 400 29px/1.1 'Allura', cursive;
+}
+
+.memory-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+    .memory-actions .reward-card {
+        margin: 0;
+        padding: 8px 12px;
+        gap: 10px;
+    }
+
+    .memory-actions .cpu-reward-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .memory-actions .reward-card h3 {
+        font-size: 15px;
+        margin: 3px 0 0;
+    }
+
+.memory-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+    .memory-buttons .mission-return {
+        display: inline-flex;
+        width: auto;
+        max-width: 100%;
+        min-height: 44px;
+        padding: 10px 16px;
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.2;
+        gap: 6px;
+        white-space: nowrap;
+    }
+/* Keep content reachable on small screens and at high browser zoom. */
+@media (max-width: 700px) {
+    .about-panel:has(#successSection:not([hidden])) {
+        margin: 14px auto;
+    }
+
+    .memory-profile {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+        .memory-profile .profile-photo {
+            width: min(75%, 230px);
+        }
+
+    .memory-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .memory-buttons {
+        justify-content: center;
+    }
+
+    .memory-facts {
+        grid-template-columns: 1fr;
+        gap: 3px;
+    }
+
+        .memory-facts dd {
+            margin-bottom: 5px;
+        }
+}
+
+@media (min-width: 701px) and (max-height: 650px) {
+    .about-panel:has(#successSection:not([hidden])) {
+        padding-block: 16px;
+    }
+
+    .memory-heading {
+        margin-bottom: 10px;
+    }
+
+    .memory-profile .profile-photo {
+        width: min(100%, 220px);
+    }
+
+    .memory-paper {
+        padding-block: 12px;
+    }
+
+    .memory-actions {
+        margin-top: 12px;
+    }
+}

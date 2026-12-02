@@ -1,0 +1,103 @@
+﻿@page
+@model Room01.Pages.Missions.HobbiesModel
+@{
+    Layout = "_GameLayout";
+    ViewData["Title"] = "ROOM 01 - Hobbies and Favorites";
+    ViewData["GameChallenge"] = "hobbies";
+    ViewData["GameMission"] = true;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/hobbies.css" asp-append-version="true" />
+}
+
+<main class="hob-scene">
+    <header class="hob-hud"><a asp-page="/ExploreRoom">&#8592; Back to Room</a><span>MISSION 06 / 07</span></header>
+    <section class="hob-panel">
+        <header class="hob-banner"><h1>Hobbies &amp; Favorites</h1><p>The Arcade of Little Joys</p></header>
+        <section id="hobGame">
+            <p class="hob-instructions">Find the perfect moment. Stop the moving indicator inside the gold zone to recover each of my little joys.</p>
+            <div data-room01-hints="hobbies"></div>
+            <div class="hob-stats"><strong id="hobCount">0 / 5 memories</strong><progress id="hobProgress" max="5" value="0" aria-label="Memories recovered"></progress><span id="hobAttempts">0 attempts</span></div>
+            <div class="hob-machine">
+                <div class="hob-marquee"><span>ROOM 01</span><span>LITTLE JOYS ARCADE</span><span>06</span></div>
+                <div class="hob-screen">
+                    <p class="hob-round" id="hobRound"></p>
+                    <div class="hob-round-icon" id="hobRoundIcon" aria-hidden="true"></div>
+                    <h2 id="hobRoundTitle"></h2>
+                    <p id="hobRoundClue"></p>
+                    <div class="hob-meter" id="hobMeter" aria-label="Timing meter">
+                        <div id="hobZone" class="hob-zone"><span>TARGET</span></div>
+                        <div id="hobNeedle" class="hob-needle"></div>
+                    </div>
+                    <div class="hob-scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+                    <button type="button" id="hobAction" class="hob-action">START ROUND</button>
+                    <p id="hobStatus" role="status" aria-live="polite">Ready when you are.</p>
+                </div>
+                <div class="hob-rounds" id="hobRounds" aria-label="Round progress"></div>
+            </div>
+            <p class="hob-instructions">Spacebar or the arcade button starts and stops each round. A missed target can always be retried.</p>
+            <div class="hob-actions">
+                <label class="hob-relaxed"><input type="checkbox" id="hobRelaxed" /> Relaxed speed</label>
+                <button type="button" class="hob-button" id="hobPause" disabled>Pause</button>
+                <button type="button" class="hob-button" id="hobRestart">Restart</button>
+            </div>
+            <div class="hob-reward"><span aria-hidden="true">&#128274;</span><div><small>MISSION REWARD</small><h3>Graphics Card — GPU</h3><p>Recover all five little joys.</p></div></div>
+        </section>
+        <section id="hobSuccess" hidden>
+            <header class="hob-success-heading">
+                <p>MEMORY 06 — RECOVERED</p>
+                <h2 id="hobMemoryTitle" tabindex="-1">The Cabinet of Little Joys.</h2>
+                <span id="hobMemorySubtitle">Happiness lives in the little things.</span>
+            </header>
+            <section id="hobCabinetView" aria-label="Cabinet of little joys">
+                <div id="hobCabinet" class="hob-cabinet"></div>
+                <p class="hob-memory-caption">Choose a compartment to discover my favorite things.</p>
+            </section>
+            <section id="hobDetailView" hidden aria-label="Selected little joy">
+                <div class="hob-detail-top">
+                    <button type="button" id="hobBackCabinet" class="hob-button">&#8592; Back to Cabinet</button>
+                    <span id="hobDetailNumber"></span>
+                </div>
+                <div class="hob-detail-paper">
+                    <div class="hob-detail-illustration" id="hobDetailArt" aria-hidden="true"></div>
+                    <div class="hob-detail-content">
+                        <h3 id="hobDetailTitle"></h3>
+                        <div id="hobDetailItems" class="hob-detail-items"></div>
+                        <p id="hobDetailStory"></p>
+                        <section id="hobSoundtrack" class="hob-soundtrack" hidden aria-label="Palagi lyrics and record controls">
+                            <div class="hob-soundtrack-header">
+                                <span>PALAGI — LYRICS</span>
+                                <button type="button" id="hobSpinToggle" class="hob-record-button" aria-pressed="false">Spin record</button>
+                            </div>
+                            <p id="hobLyricsText" aria-live="polite"></p>
+                            <div id="hobLyricsNav" class="hob-lyrics-nav" hidden>
+                                <button type="button" id="hobLyricsPrev" class="hob-record-button">&#8592; Previous</button>
+                                <span id="hobLyricsPage"></span>
+                                <button type="button" id="hobLyricsNext" class="hob-record-button">Next &#8594;</button>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+            <div class="hob-memory-actions">
+                <div class="hob-collected">
+                    <svg class="hob-collected-icon" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3" y="3" width="27" height="16" rx="1" /><path d="M1 1V23M1 6H3M1 16H3M8 19V22H19V19" /><circle cx="10" cy="11" r="5" /><circle cx="23" cy="11" r="5" /><path d="M10 6V16M5 11H15M6.5 7.5l7 7m-7 0 7-7M23 6V16M18 11H28M19.5 7.5l7 7m-7 0 7-7" /></svg>
+                    <div><span>ITEM COLLECTED</span><h3>GPU — Graphics Card</h3></div>
+                </div>
+                <div class="hob-memory-buttons">
+                    <button type="button" id="hobReplay" class="menu-button hob-memory-button">REPLAY ARCADE</button>
+                    <a asp-page="/ExploreRoom" class="menu-button hob-memory-button">RETURN TO ROOM &#9654;</a>
+                </div>
+            </div>
+        </section>
+    </section>
+</main>
+
+@section DataScripts {
+    <script src="~/js/hobbies-data.js" asp-append-version="true"></script>
+}
+
+@section Scripts {
+    <script src="~/js/hobbies.js" asp-append-version="true"></script>
+}

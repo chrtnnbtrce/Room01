@@ -1,0 +1,75 @@
+﻿@page
+@model Room01.Pages.Missions.EducationModel
+@{
+    Layout = "_GameLayout";
+    ViewData["Title"] = "ROOM 01 - Education";
+    ViewData["GameChallenge"] = "education";
+    ViewData["GameMission"] = true;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/education.css" asp-append-version="true" />
+}
+
+<main class="edu-scene">
+    <header class="edu-hud"><a asp-page="/ExploreRoom">&#8592; Back to Room</a><span>MISSION 05 / 07</span></header>
+    <section class="edu-panel">
+        <header class="edu-banner"><h1>Education</h1><p>The Academic Climb</p></header>
+        <section id="eduGame">
+            <p class="edu-instructions">Jump across the books, land on all four academic milestones, then reach the final flag. Every step brings me closer.</p>
+            <div data-room01-hints="education"></div>
+            <div class="edu-gamebar"><strong id="eduCount">0 / 4 milestones</strong><progress id="eduProgress" max="4" value="0"></progress><span id="eduCheckpoint">Starting point</span></div>
+            <div class="edu-frame">
+                <canvas id="eduCanvas" width="900" height="460" aria-label="Platform game. Move left and right and jump onto four books, then reach the flag.">Canvas is required to play.</canvas>
+                <div id="eduOverlay" class="edu-overlay"><small>THE ACADEMIC CLIMB</small><h2 id="eduOverlayTitle">Ready to begin?</h2><p id="eduOverlayText">Climb the books and discover four chapters of my education.</p><button type="button" id="eduStart" class="edu-button">START CLIMB</button></div>
+            </div>
+            <div class="edu-controls"><button type="button" class="edu-button" id="eduLeft" aria-label="Move left">&#8592; LEFT</button><button type="button" class="edu-button" id="eduJump" aria-label="Jump">&#8593; JUMP</button><button type="button" class="edu-button" id="eduRight" aria-label="Move right">RIGHT &#8594;</button></div>
+            <p class="edu-instructions">A / D or arrow keys to move; Space / W / Up to jump. Hold a direction while jumping. Falling returns you to your latest safe book; collected caps stay collected.</p>
+            <p id="eduStatus" role="status" aria-live="polite">Start when you're ready.</p>
+            <div class="edu-actions"><button type="button" id="eduPause" class="edu-button" disabled>PAUSE</button><button type="button" id="eduRestart" class="edu-button">RESTART</button></div>
+            <div class="edu-reward"><span aria-hidden="true">&#128274;</span><div><small>MISSION REWARD</small><h3>RAM — Memory</h3><p>Recover four milestones and reach the flag.</p></div></div>
+        </section>
+        <section id="eduSuccess" hidden>
+            <header class="edu-success-heading">
+                <p>MEMORY 05 — RECOVERED</p>
+                <h2 id="eduMemoryTitle" tabindex="-1">A Stairway to My Dreams.</h2>
+                <span id="eduMemorySubtitle">One step closer with every chapter.</span>
+            </header>
+            <div id="eduJourneyView">
+                <div class="edu-journey" aria-label="Four academic milestones">
+                    <svg class="edu-journey-art" viewBox="0 0 900 300" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                        <path d="M112 191 L337 141 L562 91 L787 41" stroke="#b89970" stroke-width="2" stroke-dasharray="6 9" />
+                        <path d="M862 52V8M862 8L899 21L862 34" stroke="#c4a16c" stroke-width="2" fill="#a38655" />
+                    </svg>
+                    <p class="edu-journey-note">Every step has a story...</p>
+                    <div id="eduWall" class="edu-book-steps"></div>
+                </div>
+                <p class="edu-journey-instruction">Select a book to uncover its academic memory.</p>
+            </div>
+            <div id="eduChapterView" hidden>
+                <div class="edu-chapter-top">
+                    <button type="button" id="eduBackJourney" class="edu-button">&#8592; BACK TO JOURNEY</button>
+                    <span id="eduPage"></span>
+                </div>
+                <nav id="eduChapterNav" class="edu-chapter-nav" aria-label="Academic chapters"></nav>
+                <article id="eduStory" class="edu-chapter-paper" aria-live="polite"></article>
+            </div>
+            <p class="edu-memory-quote">Still learning. Still growing. Still becoming.</p>
+            <footer class="edu-memory-actions">
+                <div class="edu-collected">
+                    <svg class="edu-collected-icon" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="7" width="58" height="28" rx="2" /><path d="M8 35v5m6-5v5m6-5v5m6-5v5m12-5v5m6-5v5m6-5v5m6-5v5" /><rect x="9" y="13" width="12" height="15" /><rect x="26" y="13" width="12" height="15" /><rect x="43" y="13" width="12" height="15" /></svg>
+                    <div><span>ITEM COLLECTED</span><h3>RAM — Memory</h3></div>
+                </div>
+                <div class="edu-memory-buttons"><button type="button" id="eduReplay" class="menu-button edu-memory-button">REPLAY CLIMB</button><a asp-page="/ExploreRoom" class="menu-button edu-memory-button">RETURN TO ROOM &#9654;</a></div>
+            </footer>
+        </section>
+    </section>
+</main>
+
+@section DataScripts {
+    <script src="~/js/education-data.js" asp-append-version="true"></script>
+}
+
+@section Scripts {
+    <script src="~/js/education.js" asp-append-version="true"></script>
+}

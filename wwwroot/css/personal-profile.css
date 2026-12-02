@@ -1,0 +1,925 @@
+﻿/* ROOM 01 — leather-bound autobiography. All styles scoped to the profile. */
+.profile-scene {
+    --ink: #493021;
+    --paper: #ead5af;
+    --gold: #d2b383;
+    --rule: #a6885e;
+    height: 100%;
+    overflow: auto;
+    padding: 14px clamp(12px,3vw,48px) 18px;
+    color: #e6c9a0;
+    font-family: Georgia,serif;
+    background: linear-gradient(#120d09b9,#170f09d6),url('../images/explore-room-bg.png') center/cover fixed;
+}
+
+    .profile-scene [hidden] {
+        display: none !important
+    }
+
+.prof-hud {
+    max-width: 1120px;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font: 500 11px/1.5 Cinzel,Georgia,serif;
+    letter-spacing: .08em
+}
+
+    .prof-hud a, .prof-footer a {
+        color: #e5c99e;
+        text-decoration: none
+    }
+
+        .prof-hud a:hover, .prof-footer a:hover {
+            text-decoration: underline
+        }
+
+.prof-book-shell {
+    max-width: 1100px;
+    margin: auto
+}
+
+.prof-book-heading {
+    text-align: center;
+    margin-bottom: 12px
+}
+
+    .prof-book-heading small, .prof-locked small {
+        font: 500 10px/1.2 Cinzel,Georgia,serif;
+        letter-spacing: .19em;
+        color: #b7c69b
+    }
+
+    .prof-book-heading h1, .prof-locked h1 {
+        font: 400 clamp(30px,3.5vw,52px)/1.03 Allura,Georgia,serif;
+        margin: 4px 0;
+        color: #ead0a7
+    }
+
+    .prof-book-heading p {
+        font-size: 13px;
+        font-style: italic;
+        color: #c3a681
+    }
+
+.prof-book {
+    position: relative;
+    padding: 10px 14px 15px;
+    border: 2px solid #a58151;
+    border-radius: 8px 8px 12px 12px;
+    background: repeating-linear-gradient(90deg,#4d3221 0,#503524 3px,#523725 5px);
+    box-shadow: 0 12px 35px #0009,inset 0 0 0 4px #3d2719;
+    perspective: 1800px;
+    isolation: isolate
+}
+
+.prof-book-pages {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: clamp(375px,calc(100dvh - 215px),550px);
+    min-width: 0
+}
+
+    .prof-book-pages::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: 5px -2px -9px;
+        border-radius: 3px 3px 6px 6px;
+        background: repeating-linear-gradient(to bottom,#a68a62 0,#a68a62 1px,#ddc59c 1px,#ddc59c 3px);
+        border: 1px solid #9a7b50
+    }
+
+.prof-paper {
+    position: relative;
+    min-width: 0;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #b79b70;
+    background-color: var(--paper);
+    background-image: radial-gradient(ellipse at 45% 35%,#f5e6ca80,transparent 65%),linear-gradient(90deg,#d3b68a30,#f7e9cd40 60%,#a47b4c20);
+    box-shadow: inset 0 0 24px #8b61302a
+}
+
+.prof-left {
+    border-radius: 4px 2px 2px 4px;
+    background-image: linear-gradient(90deg,#c5a37335 0%,transparent 7%,transparent 87%,#8c633533 98%,#67432355),radial-gradient(ellipse at center,#f8e9cc,#e2c79b)
+}
+
+.prof-right {
+    border-radius: 2px 4px 4px 2px;
+    background-image: linear-gradient(90deg,#67432355,#8c633533 2%,transparent 13%,transparent 94%,#b18d5a35),radial-gradient(ellipse at center,#f8e9cc,#e2c79b)
+}
+
+.prof-paper-inner {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: clamp(15px,2.6vw,34px) clamp(18px,3.3vw,42px) 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #ad8c60 transparent;
+    display: flex;
+    flex-direction: column
+}
+
+.prof-eyebrow {
+    font: 500 clamp(9px,1vw,11px)/1.5 Cinzel,Georgia,serif;
+    letter-spacing: .12em;
+    color: #82603e;
+    display: block
+}
+
+.prof-paper-title {
+    font: 400 clamp(26px,3.2vw,44px)/1.05 Allura,Georgia,serif;
+    color: #50301e;
+    margin: 6px 0 8px;
+    overflow-wrap: anywhere
+}
+
+.prof-subtitle {
+    font-size: 13px;
+    font-style: italic;
+    color: #79583b;
+    margin-bottom: 12px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid #b99c72
+}
+
+.prof-folio {
+    display: block;
+    padding: 5px 12px 9px;
+    text-align: center;
+    font: 500 11px/1 Cinzel,Georgia,serif;
+    color: #886442;
+    flex: none
+}
+
+.prof-toc {
+    display: grid;
+    gap: 2px;
+    margin: auto 0
+}
+
+.prof-toc-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-align: left;
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid #b99b703b;
+    padding: 7px 0;
+    color: var(--ink);
+    background: transparent;
+    cursor: pointer;
+    font-family: Georgia,serif
+}
+
+    .prof-toc-link:hover, .prof-toc-link:focus-visible {
+        background: #a27c3d19;
+        outline: 1px solid #a17c4a;
+        outline-offset: 2px
+    }
+
+.prof-toc-number, .prof-toc-folio {
+    font: 500 11px Cinzel,Georgia,serif;
+    color: #886442;
+    flex: none
+}
+
+.prof-toc-title {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0
+}
+
+    .prof-toc-title strong {
+        font-size: clamp(12px,1.4vw,16px);
+        font-weight: normal
+    }
+
+    .prof-toc-title small {
+        color: #876747;
+        font-size: 11px
+    }
+
+.prof-toc-dots {
+    flex: 1;
+    border-bottom: 1px dotted #ac8e63;
+    min-width: 8px
+}
+
+.prof-letter {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: clamp(13px,1.4vw,17px);
+    line-height: 1.5;
+    justify-content: center;
+    flex: 1
+}
+
+.prof-signature {
+    font: 400 clamp(26px,3vw,40px)/.95 Allura,Georgia,serif;
+    white-space: pre-line;
+    margin-top: 3px;
+    color: #795139
+}
+
+.prof-gallery {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+    flex: 1;
+    min-height: 0;
+    align-content: center
+}
+
+    .prof-gallery.count-1 {
+        grid-template-columns: minmax(0,1fr);
+        justify-items: center
+    }
+
+        .prof-gallery.count-1 .prof-photo {
+            max-width: 85%;
+            width: 100%
+        }
+
+    .prof-gallery.count-3, .prof-gallery.count-6 {
+        grid-template-columns: repeat(3,minmax(0,1fr))
+    }
+
+.prof-photo {
+    background: #f2e3c5;
+    padding: 5px;
+    border: 1px solid #b69a72;
+    box-shadow: 1px 3px 5px #67432138;
+    min-width: 0;
+    align-self: center;
+    margin: 0
+}
+
+    .prof-photo img {
+        display: block;
+        width: 100%;
+        height: clamp(63px,11vh,125px);
+        object-fit: contain;
+        background: #c6af89
+    }
+
+.prof-gallery.count-1 img {
+    height: clamp(145px,32vh,330px)
+}
+
+.prof-gallery.count-2 img {
+    height: clamp(100px,24vh,240px)
+}
+
+.prof-photo figcaption {
+    font: 400 clamp(11px,1.4vw,20px)/1.05 Allura,Georgia,serif;
+    text-align: center;
+    padding: 5px 2px 1px;
+    overflow-wrap: anywhere
+}
+
+.prof-photo-missing {
+    min-height: 60px;
+    background: #cbb38d
+}
+
+.prof-keepsakes {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 9px
+}
+
+.prof-keepsake {
+    padding: 9px;
+    border: 1px solid #b69a72;
+    background: #f4e2c048;
+    text-align: center;
+    display: grid;
+    gap: 5px;
+    place-items: center
+}
+
+    .prof-keepsake:last-child {
+        grid-column: 1/-1
+    }
+
+    .prof-keepsake span {
+        font: 400 32px Georgia,serif;
+        color: #94724f
+    }
+
+    .prof-keepsake small {
+        font: 500 10px Cinzel,Georgia,serif
+    }
+
+.prof-intro {
+    font-size: clamp(12px,1.3vw,16px);
+    line-height: 1.45;
+    margin: 4px 0 9px
+}
+
+.prof-summary {
+    display: grid;
+    gap: 6px
+}
+
+.prof-summary-row {
+    padding-top: 6px;
+    border-top: 1px solid #b99b706b
+}
+
+.prof-summary dt {
+    font: 500 clamp(10px,1.05vw,13px)/1.3 Cinzel,Georgia,serif;
+    color: #735136;
+    margin-bottom: 2px
+}
+
+.prof-summary dd {
+    font-size: clamp(12px,1.2vw,15px);
+    line-height: 1.35;
+    margin: 0
+}
+
+.prof-quote {
+    font: 400 clamp(19px,2.2vw,29px)/1.1 Allura,Georgia,serif;
+    text-align: center;
+    color: #805638;
+    margin: auto 0 4px;
+    padding-top: 10px
+}
+
+.prof-original {
+    font: 500 10px/1.3 Cinzel,Georgia,serif;
+    color: #765033;
+    text-align: center;
+    text-decoration: none;
+    margin-top: 4px
+}
+
+    .prof-original:hover {
+        text-decoration: underline
+    }
+/* One sheet, two real faces. The stationary pages are visible underneath as it rotates. */
+.prof-turn {
+    position: absolute;
+    top: 10px;
+    bottom: 15px;
+    width: calc((100% - 28px)/2);
+    z-index: 4;
+    transform-style: preserve-3d;
+    transition: transform .82s cubic-bezier(.48,.08,.38,.95);
+    pointer-events: none
+}
+
+    .prof-turn.forward {
+        left: 50%;
+        transform-origin: left center;
+        transform: rotateY(0deg)
+    }
+
+    .prof-turn.backward {
+        right: 50%;
+        transform-origin: right center;
+        transform: rotateY(0deg)
+    }
+
+    .prof-turn.forward.is-turned {
+        transform: rotateY(-180deg)
+    }
+
+    .prof-turn.backward.is-turned {
+        transform: rotateY(180deg)
+    }
+
+.prof-turn-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 0 18px #3d27194a
+}
+
+    .prof-turn-face.front {
+        transform: rotateY(0deg)
+    }
+
+    .prof-turn-face.back {
+        transform: rotateY(180deg)
+    }
+
+.prof-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 15px 0 6px
+}
+
+.prof-button {
+    border: 1px solid #b99561;
+    color: #e8cba0;
+    background: linear-gradient(#513824,#322116);
+    font: 500 11px/1.4 Cinzel,Georgia,serif;
+    padding: 9px 14px;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 2px #3c281c;
+    white-space: nowrap
+}
+
+    .prof-button:hover:not(:disabled) {
+        background: #63492f
+    }
+
+    .prof-button:disabled, .prof-contents-button:disabled {
+        opacity: .42;
+        cursor: default
+    }
+
+.prof-page-control {
+    text-align: center;
+    display: grid;
+    gap: 3px;
+    font: 500 11px Cinzel,Georgia,serif;
+    color: #d3b78b
+}
+
+.prof-contents-button {
+    font: italic 12px Georgia,serif;
+    color: #cdb18a;
+    border: none;
+    background: none;
+    cursor: pointer
+}
+
+    .prof-contents-button:hover:not(:disabled) {
+        text-decoration: underline
+    }
+
+.prof-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11px;
+    color: #b8ae90;
+    padding-top: 5px
+}
+
+    .prof-footer strong {
+        font-weight: normal;
+        color: #c8d6af
+    }
+
+.prof-locked {
+    max-width: 600px;
+    margin: 15vh auto 0;
+    padding: 30px;
+    border: 1px solid #a58151;
+    background: #34251a;
+    text-align: center
+}
+
+    .prof-locked p {
+        margin: 15px 0 25px;
+        line-height: 1.5
+    }
+
+#profileError {
+    font-size: 12px;
+    text-align: center;
+    color: #e3c79e;
+    margin-top: 5px
+}
+
+@media(max-height:700px) and (min-width:701px) {
+    .profile-scene {
+        padding-top: 8px;
+        padding-bottom: 8px
+    }
+
+    .prof-hud {
+        margin-bottom: 5px
+    }
+
+    .prof-book-heading {
+        margin-bottom: 8px
+    }
+
+        .prof-book-heading h1 {
+            font-size: 34px
+        }
+
+        .prof-book-heading p {
+            font-size: 11px
+        }
+
+    .prof-book-pages {
+        height: clamp(335px,calc(100dvh - 177px),520px)
+    }
+
+    .prof-paper-inner {
+        padding: 14px 24px 6px
+    }
+
+    .prof-paper-title {
+        font-size: 31px;
+        margin: 3px 0 5px
+    }
+
+    .prof-subtitle {
+        font-size: 12px;
+        margin-bottom: 5px;
+        padding-bottom: 6px
+    }
+
+    .prof-toc-link {
+        padding: 5px 0
+    }
+
+    .prof-letter {
+        font-size: 13px;
+        gap: 8px
+    }
+
+    .prof-signature {
+        font-size: 27px
+    }
+
+    .prof-summary {
+        gap: 4px
+    }
+
+    .prof-summary-row {
+        padding-top: 4px
+    }
+
+    .prof-summary dd, .prof-intro {
+        font-size: 12px
+    }
+
+    .prof-summary dt {
+        font-size: 10px
+    }
+
+    .prof-quote {
+        font-size: 21px;
+        padding-top: 5px
+    }
+
+    .prof-pagination {
+        margin-top: 10px
+    }
+
+    .prof-photo img {
+        height: clamp(55px,11vh,90px)
+    }
+
+    .prof-gallery.count-1 img {
+        height: 26vh
+    }
+
+    .prof-gallery.count-2 img {
+        height: 20vh
+    }
+
+    .prof-keepsake {
+        padding: 4px
+    }
+
+        .prof-keepsake span {
+            font-size: 24px
+        }
+}
+
+@media(max-width:700px) {
+    .profile-scene {
+        padding: 10px 12px 24px
+    }
+
+    .prof-hud {
+        font-size: 9px;
+        gap: 6px;
+        flex-wrap: wrap
+    }
+
+    .prof-book {
+        padding: 7px 8px 10px
+    }
+
+    .prof-book-pages {
+        height: auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3px
+    }
+
+    .prof-paper-inner {
+        padding: 22px;
+        overflow: visible
+    }
+
+    .prof-paper {
+        min-height: 320px
+    }
+
+    .prof-gallery {
+        min-height: 160px
+    }
+
+        .prof-gallery.count-1 img {
+            height: 220px
+        }
+
+        .prof-gallery.count-2 img {
+            height: 160px
+        }
+
+    .prof-toc-link {
+        padding: 9px 0
+    }
+
+    .prof-letter {
+        font-size: 15px;
+        gap: 10px
+    }
+
+    .prof-intro, .prof-summary dd {
+        font-size: 14px
+    }
+
+    .prof-summary dt {
+        font-size: 12px
+    }
+
+    .prof-quote {
+        font-size: 26px
+    }
+
+    .prof-pagination {
+        gap: 5px;
+        flex-wrap: wrap
+    }
+
+    .prof-button {
+        font-size: 9px;
+        padding: 8px
+    }
+
+    .prof-footer {
+        flex-wrap: wrap
+    }
+
+    .prof-page-control {
+        font-size: 9px
+    }
+
+    .prof-turn {
+        display: none
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .prof-turn {
+        transition: none
+    }
+}
+/* Fit the entire open book, page controls and stats inside the desktop viewport. */
+@media(min-width:701px) {
+    .profile-scene {
+        display: flex;
+        flex-direction: column;
+        min-height: 0
+    }
+
+    .prof-hud {
+        width: 100%;
+        flex: none
+    }
+
+    .prof-book-shell {
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        margin: 0 auto
+    }
+
+    .prof-book-heading, .prof-pagination, .prof-footer {
+        flex: none
+    }
+
+    .prof-book {
+        flex: 1;
+        min-height: 300px;
+        max-height: 580px
+    }
+
+    .prof-book-pages {
+        height: 100%
+    }
+
+    .prof-paper-inner {
+        padding: clamp(12px,2vh,22px) clamp(16px,3vw,38px) 6px
+    }
+
+    .prof-paper-title {
+        font-size: clamp(28px,4.8vh,40px)
+    }
+
+    .prof-toc-link {
+        padding: 5px 0
+    }
+
+    .prof-letter {
+        font-size: clamp(12px,1.9vh,15px);
+        gap: 9px
+    }
+
+    .prof-signature {
+        font-size: clamp(24px,4.3vh,34px)
+    }
+
+    .prof-intro, .prof-summary dd {
+        font-size: clamp(12px,1.85vh,14px)
+    }
+
+    .prof-summary {
+        gap: 4px
+    }
+
+    .prof-summary-row {
+        padding-top: 4px
+    }
+
+    .prof-summary dt {
+        font-size: clamp(10px,1.5vh,12px)
+    }
+
+    .prof-quote {
+        font-size: clamp(20px,3.5vh,27px)
+    }
+
+    .prof-subtitle {
+        margin-bottom: 6px;
+        padding-bottom: 6px
+    }
+
+    .prof-pagination {
+        margin-top: 10px
+    }
+
+    .prof-photo img {
+        height: clamp(48px,10vh,108px)
+    }
+
+    .prof-gallery.count-1 img {
+        height: clamp(120px,30vh,300px)
+    }
+
+    .prof-gallery.count-2 img {
+        height: clamp(100px,22vh,220px)
+    }
+}
+
+@media(max-height:650px) and (min-width:701px) {
+    .prof-book-heading h1 {
+        font-size: 30px
+    }
+
+    .prof-book-heading small {
+        font-size: 9px
+    }
+
+    .prof-book-heading {
+        margin-bottom: 5px
+    }
+
+    .prof-paper-inner {
+        padding: 11px 20px 4px
+    }
+
+    .prof-paper-title {
+        font-size: 28px;
+        margin: 3px 0 4px
+    }
+
+    .prof-toc-link {
+        padding: 3px 0
+    }
+
+    .prof-toc-title strong {
+        font-size: 12px
+    }
+
+    .prof-toc-title small {
+        font-size: 10px
+    }
+
+    .prof-letter {
+        gap: 6px;
+        font-size: 12px;
+        line-height: 1.35
+    }
+
+    .prof-signature {
+        font-size: 25px
+    }
+
+    .prof-intro {
+        margin: 3px 0 6px
+    }
+
+    .prof-summary dd {
+        line-height: 1.25
+    }
+
+    .prof-quote {
+        padding-top: 5px
+    }
+
+    .prof-button {
+        padding: 7px 11px
+    }
+
+    .prof-footer {
+        padding-top: 2px
+    }
+}
+
+/* Portrait frames: Chapters 01, 04, 05 and 07 only. */
+.prof-gallery.prof-gallery-portrait {
+    --portrait-rows: 1;
+    justify-items: center;
+    align-items: center;
+    gap: 8px;
+}
+
+    .prof-gallery.prof-gallery-portrait.count-4,
+    .prof-gallery.prof-gallery-portrait.count-6 {
+        --portrait-rows: 2;
+    }
+
+    .prof-gallery.prof-gallery-portrait .prof-photo {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        width: min(100%, 220px);
+        max-width: 100%;
+        aspect-ratio: 3 / 4;
+        min-height: 0;
+        padding: 4px;
+    }
+
+        .prof-gallery.prof-gallery-portrait .prof-photo img {
+            width: 100%;
+            height: 0;
+            min-height: 0;
+            flex: 1 1 0;
+            object-fit: contain; /* Keep the original image and its full contents. */
+        }
+
+        .prof-gallery.prof-gallery-portrait .prof-photo figcaption {
+            flex: none;
+            font-size: clamp(12px, 1.9vh, 18px);
+            padding: 4px 1px 0;
+        }
+
+@media (min-width: 701px) {
+    .prof-gallery.prof-gallery-portrait {
+        container-type: size;
+        grid-template-rows: repeat(var(--portrait-rows), minmax(0, 1fr));
+        align-content: stretch;
+    }
+
+        .prof-gallery.prof-gallery-portrait .prof-photo {
+            /* Fit the portrait to both its column width and available row height. */
+            width: min(100%, calc((100cqh - (var(--portrait-rows) - 1) * 8px) / var(--portrait-rows) * .75));
+        }
+
+        .prof-gallery.prof-gallery-portrait.count-1 .prof-photo {
+            max-width: 85%;
+        }
+}
+
+@media (max-width: 700px) {
+    .prof-gallery.prof-gallery-portrait.count-3,
+    .prof-gallery.prof-gallery-portrait.count-6 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .prof-gallery.prof-gallery-portrait .prof-photo figcaption {
+        font-size: 15px;
+    }
+}

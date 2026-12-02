@@ -1,0 +1,347 @@
+﻿/* ==============================
+   INTRODUCTION SCENE
+============================== */
+
+.introduction-scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #100c09;
+}
+
+    /* Keep the background stationary */
+
+    .introduction-scene .menu-background {
+        position: fixed;
+        inset: 0;
+    }
+
+/* ==============================
+   CINEMATIC OVERLAY
+============================== */
+
+.intro-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 6, 4, 0.55);
+    backdrop-filter: blur(2px);
+    pointer-events: none;
+}
+
+/* ==============================
+   INTRODUCTION CONTENT
+============================== */
+
+.intro-content {
+    position: relative;
+    z-index: 2;
+    width: min(1050px, 92%);
+    min-height: 100%;
+    margin: auto;
+    padding: 24px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: introEntrance 1.2s ease-out both;
+}
+
+/* ==============================
+   GAME LOGO
+============================== */
+
+.intro-brand {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+    .intro-brand h1 {
+        font-family: 'Cinzel Decorative', Georgia, serif;
+        font-size: clamp(35px, 4vw, 64px);
+        font-weight: 900;
+        line-height: 1.15;
+        color: #dfd0b9;
+        text-shadow: 0 4px 5px rgba(0, 0, 0, 0.6);
+    }
+
+        .intro-brand h1 span {
+            color: #c49b61;
+        }
+
+    .intro-brand p {
+        font-family: 'Allura', cursive;
+        font-size: clamp(27px, 3vw, 43px);
+        color: #d9ba96;
+    }
+
+/* ==============================
+   LEATHER PANEL
+============================== */
+
+.intro-panel {
+    position: relative;
+    width: 100%;
+    padding: 25px 30px;
+    background: repeating-linear-gradient( 115deg, rgba(255, 255, 255, 0.012) 0px, transparent 2px, transparent 5px ), radial-gradient( ellipse at top left, #46301d, #241a12 55%, #18120d );
+    border: 3px solid #88633e;
+    outline: 1px solid #c2a079;
+    outline-offset: -9px;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* ==============================
+   INTRODUCTION HEADER
+============================== */
+
+.intro-header {
+    width: 62%;
+    margin: 0 auto 20px;
+    padding: 12px 20px;
+    text-align: center;
+    background: radial-gradient( ellipse at center, #e5c9a0, #b68d5d );
+    clip-path: polygon( 2% 2%, 18% 0%, 34% 3%, 51% 0%, 70% 2%, 90% 0%, 98% 4%, 100% 25%, 98% 50%, 100% 78%, 97% 98%, 79% 96%, 58% 100%, 37% 97%, 17% 100%, 1% 96%, 3% 75%, 0% 51%, 2% 25% );
+}
+
+    .intro-header h2 {
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: clamp(23px, 3vw, 40px);
+        font-weight: 700;
+        color: #302014;
+    }
+
+/* ==============================
+   PARCHMENT LETTER
+============================== */
+
+.intro-letter {
+    position: relative;
+    display: flow-root;
+    min-height: 350px;
+    padding: 28px 35px;
+    background: radial-gradient( ellipse at 40% 30%, rgba(255, 235, 192, 0.55), transparent 70% ), repeating-linear-gradient( 115deg, rgba(100, 65, 25, 0.035) 0px, transparent 2px, transparent 5px ), linear-gradient( 135deg, #c6a171, #e7cda5 50%, #b78d5b );
+    color: #302014;
+    box-shadow: inset 0 0 40px rgba(89, 50, 20, 0.3);
+    clip-path: polygon( 1% 2%, 10% 0%, 20% 2%, 30% 1%, 40% 3%, 50% 0%, 65% 2%, 80% 0%, 95% 2%, 99% 5%, 98% 20%, 100% 35%, 98% 50%, 99% 75%, 98% 97%, 85% 99%, 70% 97%, 55% 100%, 40% 98%, 25% 100%, 10% 97%, 1% 98%, 2% 75%, 0% 50%, 2% 25% );
+}
+
+/* ==============================
+   UNKNOWN VOICE LABEL
+============================== */
+
+.voice-label {
+    display: inline-block;
+    padding: 8px 18px;
+    margin-bottom: 20px;
+    background: #4b3020;
+    color: #ead0aa;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transform: rotate(-1deg);
+}
+
+/* ==============================
+   POLAROID PHOTOGRAPH
+============================== */
+
+.intro-photo {
+    position: relative;
+    float: right;
+    width: 25%;
+    margin: 12px 0 18px 30px;
+    padding: 10px 10px 5px;
+    background: #e5d4b7;
+    transform: rotate(6deg);
+    box-shadow: 3px 5px 9px rgba(0, 0, 0, 0.35);
+}
+
+    .intro-photo::before {
+        content: "";
+        position: absolute;
+        top: -9px;
+        left: 30%;
+        width: 40%;
+        height: 23px;
+        background: rgba(174, 143, 98, 0.7);
+        transform: rotate(-7deg);
+    }
+
+    .intro-photo img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        object-position: left center;
+    }
+
+    .intro-photo figcaption {
+        font-family: 'Allura', cursive;
+        font-size: 30px;
+        text-align: center;
+        color: #39271b;
+    }
+
+/* ==============================
+   DIALOGUE TEXT
+============================== */
+
+.intro-dialogue {
+    font-family: Georgia, serif;
+    font-size: clamp(16px, 1.3vw, 21px);
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+    .intro-dialogue p {
+        margin-bottom: 12px;
+    }
+
+.welcome-line {
+    font-size: 1.2em;
+    font-weight: 700;
+}
+
+.final-line {
+    font-style: italic;
+    font-weight: 700;
+}
+
+/* Keep the letter layout stable
+   during the typewriter effect */
+
+.typewriter-pending {
+    visibility: hidden;
+}
+
+.intro-dialogue .revealed-text {
+    visibility: visible;
+}
+
+/* ==============================
+   ATMOSPHERIC CAPTION
+============================== */
+
+.scene-caption {
+    margin-top: 12px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+    color: #bca78b;
+    text-align: center;
+}
+
+/* ==============================
+   INTRODUCTION BUTTONS
+============================== */
+
+.intro-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.continue-button {
+    width: 300px;
+    max-width: 95%;
+    font-size: 21px;
+    text-decoration: none;
+}
+
+.skip-dialogue {
+    padding: 5px 10px;
+    border: none;
+    background: transparent;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    color: #cbb18d;
+    cursor: pointer;
+}
+
+    .skip-dialogue:hover {
+        color: #f1d6b0;
+        text-decoration: underline;
+    }
+
+.back-menu {
+    margin-top: 15px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #c5ae90;
+    text-decoration: none;
+}
+
+    .back-menu:hover {
+        color: #f0d5af;
+    }
+
+/* ==============================
+   CINEMATIC ENTRANCE
+============================== */
+
+@keyframes introEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+
+    .intro-content {
+        width: 94%;
+        justify-content: flex-start;
+    }
+
+    .intro-panel {
+        padding: 22px 16px;
+    }
+
+    .intro-header {
+        width: 90%;
+    }
+
+    .intro-letter {
+        padding: 22px 20px;
+    }
+
+    .intro-photo {
+        float: none;
+        width: 45%;
+        max-width: 180px;
+        margin: 5px auto 25px;
+    }
+
+    .intro-dialogue {
+        font-size: 16px;
+    }
+
+    .voice-label {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .intro-content {
+        animation: none;
+    }
+}

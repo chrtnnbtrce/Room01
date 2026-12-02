@@ -1,0 +1,63 @@
+﻿/* Shared base styling. Page CSS follows this file and retains its own overrides. */
+
+.family-scene,
+.love-scene,
+.travel-scene,
+.edu-scene,
+.hob-scene,
+.fut-scene,
+.pc-scene {
+    height: 100vh;
+    height: 100dvh;
+    overflow: auto;
+}
+
+    .family-scene [hidden],
+    .love-scene [hidden],
+    .travel-scene [hidden],
+    .edu-scene [hidden],
+    .hob-scene [hidden],
+    .fut-scene [hidden],
+    .pc-scene [hidden],
+    .pc-dialog [hidden] {
+        display: none !important;
+    }
+
+.family-hud,
+.love-hud {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px clamp(16px,3vw,40px);
+    background: #241a12;
+    border-bottom: 1px solid #765638;
+    font: 600 12px 'Cinzel',Georgia,serif;
+    letter-spacing: 1px;
+}
+
+.edu-hud,
+.hob-hud,
+.fut-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #241a12e8;
+    border-bottom: 1px solid #87633f;
+    padding: 17px 32px;
+    font: 600 12px 'Cinzel',Georgia,serif;
+    letter-spacing: 1px;
+}
+
+    .edu-hud a,
+    .hob-hud a,
+    .fut-hud a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+        .edu-hud a:hover,
+        .hob-hud a:hover,
+        .fut-hud a:hover {
+            text-decoration: underline;
+        }

@@ -1,0 +1,227 @@
+﻿<!-- ==============================
+     SETTINGS PARTIAL VIEW
+============================== -->
+
+<dialog id="settingsModal"
+        class="settings-dialog"
+        aria-labelledby="settingsTitle">
+
+    <div class="settings-panel">
+
+        <!-- Close Button -->
+        <button type="button"
+                class="close-modal"
+                id="closeSettingsBtn"
+                aria-label="Close settings">
+            &times;
+        </button>
+
+        <!-- Header -->
+        <div class="settings-header">
+
+            <h2 id="settingsTitle">SETTINGS</h2>
+
+            <p>GAME OPTIONS</p>
+
+        </div>
+
+        <form id="settingsForm">
+
+            <div class="settings-content">
+
+                <!-- Master Volume -->
+                <div class="setting-row">
+
+                    <label for="masterVolume">
+                        Master Volume
+                    </label>
+
+                    <input type="range"
+                           id="masterVolume"
+                           min="0"
+                           max="100"
+                           value="80" />
+
+                    <output id="masterVolumeValue"
+                            for="masterVolume">
+                        80%
+                    </output>
+
+                </div>
+
+                <!-- Music Volume -->
+                <div class="setting-row">
+
+                    <label for="musicVolume">
+                        Music Volume
+                    </label>
+
+                    <input type="range"
+                           id="musicVolume"
+                           min="0"
+                           max="100"
+                           value="60" />
+
+                    <output id="musicVolumeValue"
+                            for="musicVolume">
+                        60%
+                    </output>
+
+                </div>
+
+                <!-- Sound Effects -->
+                <div class="setting-row">
+
+                    <label for="sfxVolume">
+                        SFX Volume
+                    </label>
+
+                    <input type="range"
+                           id="sfxVolume"
+                           min="0"
+                           max="100"
+                           value="90" />
+
+                    <output id="sfxVolumeValue"
+                            for="sfxVolume">
+                        90%
+                    </output>
+
+                </div>
+
+                <!-- Brightness -->
+                <div class="setting-row">
+
+                    <label for="brightness">
+                        Brightness
+                    </label>
+
+                    <input type="range"
+                           id="brightness"
+                           min="0"
+                           max="100"
+                           value="50" />
+
+                    <output id="brightnessValue"
+                            for="brightness">
+                        50%
+                    </output>
+
+                </div>
+
+                <!-- Fullscreen -->
+                <div class="setting-row toggle-row">
+
+                    <label for="fullscreen">
+                        Fullscreen
+                    </label>
+
+                    <label class="game-switch">
+
+                        <input type="checkbox"
+                               id="fullscreen" />
+
+                        <span class="switch-track"></span>
+
+                    </label>
+
+                    <output id="fullscreenValue">
+                        OFF
+                    </output>
+
+                </div>
+
+                <!-- Subtitles -->
+                <div class="setting-row toggle-row">
+
+                    <label for="subtitles">
+                        Subtitles
+                    </label>
+
+                    <label class="game-switch">
+
+                        <input type="checkbox"
+                               id="subtitles"
+                               checked />
+
+                        <span class="switch-track"></span>
+
+                    </label>
+
+                    <output id="subtitlesValue">
+                        ON
+                    </output>
+
+                </div>
+
+                <!-- Text Speed -->
+                <div class="setting-row speed-row">
+
+                    <span id="textSpeedLabel">
+                        Text Speed
+                    </span>
+
+                    <div class="speed-options"
+                         role="group"
+                         aria-labelledby="textSpeedLabel">
+
+                        <button type="button"
+                                class="speed-button"
+                                data-speed="slow"
+                                aria-pressed="false">
+                            Slow
+                        </button>
+
+                        <button type="button"
+                                class="speed-button active"
+                                data-speed="normal"
+                                aria-pressed="true">
+                            Normal
+                        </button>
+
+                        <button type="button"
+                                class="speed-button"
+                                data-speed="fast"
+                                aria-pressed="false">
+                            Fast
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Settings Footer -->
+            <div class="settings-footer">
+
+                <button type="submit"
+                        class="menu-button save-settings">
+
+                    SAVE SETTINGS
+
+                </button>
+
+                <button type="button"
+                        class="reset-settings"
+                        id="resetSettingsBtn">
+
+                    RESET DEFAULT
+
+                </button>
+
+                <button type="button" class="reset-settings reset-game-progress" id="resetGameProgressBtn">
+                    RESET GAME PROGRESS
+                </button>
+                <p class="reset-game-note">Clears recovered memories and the final challenges, but keeps your settings.</p>
+                <p id="settingsStatus"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</dialog>

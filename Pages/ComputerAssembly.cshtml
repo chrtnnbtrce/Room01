@@ -1,0 +1,54 @@
+﻿@page
+@model Room01.Pages.ComputerAssemblyModel
+@{
+    Layout = "_GameLayout";
+    ViewData["Title"] = "ROOM 01 - Rebuild the System";
+    ViewData["GameChallenge"] = "assembly";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/computer-assembly.css" asp-append-version="true" />
+}
+
+<main class="pc-scene" id="pcScene" data-boot-url="@Url.Page("/ComputerBoot")" data-assets="@(Url.Content("~/images/computer/"))">
+    <header class="pc-hud"><a asp-page="/ExploreRoom">&#8592; Back to Room</a><span>FINAL CHALLENGE / 01</span></header>
+    <section class="pc-panel">
+        <header class="pc-heading"><small>SEVEN MEMORIES. ONE SYSTEM.</small><h1>Rebuild the System</h1><p>Every memory has its place.</p></header>
+        <section id="pcLocked" class="pc-locked" hidden><h2>Workbench locked</h2><p id="pcMissing"></p><a class="pc-button primary" asp-page="/ExploreRoom">Continue exploring</a></section>
+        <section id="pcWork" hidden>
+            <div class="pc-progress"><div><strong id="pcCount">0 / 7 installed</strong><small id="pcFasteners"></small></div><progress id="pcProgress" max="7" value="0"></progress><span id="pcInspection">Awaiting assembly</span></div>
+            <div class="pc-workbench">
+                <section class="pc-case-panel" aria-label="Assembly area">
+                    <div class="pc-section-title"><span>01 / SYSTEM CHASSIS</span><span>OPEN SIDE PANEL</span></div>
+                    <div class="pc-case" id="pcCase"><img class="pc-case-bg" src="~/images/computer/pc-case.png" alt="Open black and gold PC case" draggable="false" /><div id="pcSlots" class="pc-slots"></div></div>
+                    <p class="pc-tip">Drag a part into its outlined slot. Select the screwdriver and drag it onto a screw, or select it and click a screw. Close the CPU lever and RAM clips by clicking them.</p>
+                </section>
+                <aside class="pc-inventory-panel">
+                    <div class="pc-section-title"><span>02 / TOOLS</span></div>
+                    <button type="button" id="pcTool" class="pc-tool" aria-pressed="false"><img src="~/images/computer/screwdriver.png" alt="" draggable="false" /><span><strong>Phillips screwdriver</strong><small>Drag or select to tighten</small></span></button>
+                    <div class="pc-section-title tool-title"><span>03 / RECOVERED HARDWARE</span><span id="pcInventoryCount"></span></div><div class="pc-inventory" id="pcInventory"></div>
+                    <p class="pc-tip">Keyboard / touch: select a part, then select its matching slot.</p>
+                </aside>
+            </div>
+            <div class="pc-feedback" role="status" aria-live="polite" id="pcStatus">Begin with the motherboard.</div>
+            <div class="pc-actions"><button type="button" class="pc-button" id="pcReset">Reset assembly</button><button type="button" class="pc-button primary" id="pcPower" disabled>Power on computer &#9654;</button></div>
+            <section id="pcReady" class="pc-ready" hidden><h2>Assembly complete</h2><p>All seven components are secured. The system is ready for the next challenge.</p><p class="pc-tip">Power on the computer to recover the final access code.</p><a class="pc-button" asp-page="/ExploreRoom">Return to room</a></section>
+        </section>
+    </section>
+</main>
+<dialog id="pcScrewDialog" class="pc-dialog" aria-labelledby="pcScrewTitle">
+    <div class="pc-dialog-header"><small>PRECISION TOOL / PHILLIPS</small><button type="button" class="pc-button" id="pcCloseScrew" aria-label="Close screw tool">&#215;</button></div>
+    <h2 id="pcScrewTitle">Tighten screw</h2><p>Drag the screwdriver handle clockwise around the center until the screw is secured.</p>
+    <div id="pcDial" class="pc-dial" aria-hidden="true"><div class="pc-dial-ring"></div><div id="pcScrewHead" class="pc-screw-head"></div><img id="pcDialTool" src="~/images/computer/screwdriver.png" draggable="false" alt="" /></div>
+    <progress id="pcScrewProgress" max="100" value="0"></progress><strong id="pcScrewPercent" aria-live="polite">0% tightened</strong>
+    <button type="button" class="pc-button primary" id="pcHold">Hold to tighten</button><p class="pc-tip">Or press Enter / Space on the button to tighten in steps.</p>
+</dialog>
+<dialog id="pcResetDialog" class="pc-dialog" aria-labelledby="pcResetTitle"><h2 id="pcResetTitle">Reset assembly?</h2><p>This removes installed parts and screws, but keeps all seven recovered memories.</p><div class="pc-actions"><button type="button" class="pc-button" id="pcCancelReset">Cancel</button><button type="button" class="pc-button primary" id="pcConfirmReset">Reset assembly</button></div></dialog>
+
+@section DataScripts {
+    <script src="~/js/computer-assembly-data.js" asp-append-version="true"></script>
+}
+
+@section Scripts {
+    <script src="~/js/computer-assembly.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,153 @@
+﻿@page
+@model Room01.Pages.IntroductionModel
+
+@{
+    Layout = "_GameLayout";
+    ViewData["GameFontSet"] = "full";
+    ViewData["GamePreconnect"] = true;
+    ViewData["Title"] = "ROOM 01 - Introduction";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/introduction.css" asp-append-version="true" />
+}
+
+<main class="introduction-scene">
+
+    <!-- Bedroom Background -->
+
+    <div class="menu-background"></div>
+
+    <div class="intro-overlay"></div>
+
+    <!-- Main Introduction Content -->
+
+    <section class="intro-content">
+
+        <!-- Game Logo -->
+
+        <header class="intro-brand">
+
+            <h1>ROOM <span>01</span></h1>
+
+            <p>Behind My Story</p>
+
+        </header>
+
+        <!-- Leather Panel -->
+
+        <article class="intro-panel">
+
+            <!-- Parchment Header -->
+
+            <div class="intro-header">
+
+                <h2>INTRODUCTION</h2>
+
+            </div>
+
+            <!-- Main Letter -->
+
+            <div class="intro-letter">
+
+                <!-- Unknown Voice -->
+
+                <div class="voice-label">
+
+                    UNKNOWN VOICE
+
+                </div>
+
+                <!-- Decorative Photograph -->
+
+                <figure class="intro-photo">
+
+                    <img src="~/images/main-menu-bg.png"
+                         alt="A photograph of Room 01" />
+
+                    <figcaption>
+                        Room 01
+                    </figcaption>
+
+                </figure>
+
+                <!-- Dialogue -->
+
+                <div id="introDialogue"
+                     class="intro-dialogue">
+
+                    <p class="welcome-line">
+                        "Welcome, stranger."
+                    </p>
+
+                    <p>
+                        You are now entering a room
+                        filled with pieces of my story.
+                    </p>
+
+                    <p>
+                        Explore the room, play each
+                        challenge, collect the IT
+                        components, and uncover the
+                        memories behind them.
+                    </p>
+
+                    <p>
+                        Once you gather all seven
+                        components, assemble the PC,
+                        discover the password, and
+                        escape the room.
+                    </p>
+
+                    <p class="final-line">
+                        Only then will the door open.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Navigation -->
+
+            <div class="intro-actions">
+
+                <button type="button"
+                        class="skip-dialogue"
+                        id="skipDialogueBtn"
+                        hidden>
+
+                    Skip Animation
+
+                </button>
+
+                <a href="@Url.Content("~/EnterRoom")"
+                   class="menu-button continue-button">
+
+                    <span>CONTINUE</span>
+
+                    <span aria-hidden="true">
+                        &#9654;
+                    </span>
+
+                </a>
+
+            </div>
+
+        </article>
+
+        <!-- Return to Main Menu -->
+
+        <a asp-page="/Index" data-confirm-exit="true" aria-haspopup="dialog"
+           class="back-menu">
+
+            &#8592; Back to Main Menu
+
+        </a>
+
+    </section>
+
+</main>
+
+@section Scripts {
+    <script src="~/js/introduction.js" asp-append-version="true"></script>
+}

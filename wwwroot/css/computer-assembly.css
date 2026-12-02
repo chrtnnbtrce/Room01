@@ -1,0 +1,786 @@
+﻿/* ROOM 01 — scoped workbench styling */
+.pc-scene {
+    background: linear-gradient(#100b07b0,#100b07e8),url('../images/explore-room-bg.png') center/cover fixed;
+    color: #e3c9a4;
+    font-family: Georgia,serif;
+}
+
+.pc-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 4%;
+    background: #211810e8;
+    border-bottom: 1px solid #8b6844;
+    font: 600 12px 'Cinzel',Georgia,serif;
+    letter-spacing: 1px
+}
+
+    .pc-hud a {
+        color: inherit;
+        text-decoration: none
+    }
+
+        .pc-hud a:hover {
+            text-decoration: underline
+        }
+
+.pc-panel {
+    width: min(1220px,96%);
+    margin: 22px auto;
+    padding: clamp(16px,2.5vw,30px);
+    background: repeating-linear-gradient(115deg,#ffffff03 0 1px,transparent 1px 5px),radial-gradient(ellipse at top left,#49331f,#251a12 65%,#19120c);
+    border: 3px solid #8b6844;
+    outline: 1px solid #b89368;
+    outline-offset: -8px;
+    box-shadow: 0 20px 50px #0008
+}
+
+.pc-heading {
+    text-align: center;
+    margin: 0 0 20px
+}
+
+    .pc-heading small {
+        font: 600 10px 'Cinzel',Georgia,serif;
+        letter-spacing: 3px;
+        color: #c7a77b
+    }
+
+    .pc-heading h1 {
+        font: 700 clamp(25px,3.8vw,42px) 'Cinzel',Georgia,serif;
+        color: #342317;
+        background: linear-gradient(110deg,#bd9668,#e4c69a,#bb9367);
+        padding: 12px 22px;
+        margin: 8px auto;
+        width: fit-content;
+        max-width: 100%;
+        clip-path: polygon(2% 3%,98% 0,97% 25%,100% 50%,97% 75%,98% 98%,2% 100%,3% 75%,0 50%,3% 25%)
+    }
+
+    .pc-heading p {
+        font: 400 29px 'Allura',Georgia,serif;
+        color: #d4b48a
+    }
+
+.pc-progress {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    border: 1px solid #765638;
+    background: #1c160f;
+    padding: 12px 16px;
+    margin: 0 0 16px;
+    font: 600 12px 'Cinzel',Georgia,serif;
+    flex-wrap: wrap
+}
+
+    .pc-progress div {
+        display: grid;
+        gap: 5px
+    }
+
+    .pc-progress small {
+        font: 12px Georgia,serif;
+        color: #bda78c
+    }
+
+    .pc-progress progress {
+        flex: 1;
+        min-width: 90px;
+        accent-color: #a7bd8d;
+        height: 12px
+    }
+
+    .pc-progress > span {
+        color: #c5ab83
+    }
+
+.pc-workbench {
+    display: grid;
+    grid-template-columns: minmax(0,1.6fr) minmax(260px,1fr);
+    gap: 16px;
+    align-items: start
+}
+
+.pc-case-panel, .pc-inventory-panel {
+    min-width: 0;
+    border: 1px solid #765638;
+    background: #201810;
+    padding: 12px
+}
+
+.pc-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font: 600 10px 'Cinzel',Georgia,serif;
+    letter-spacing: 1px;
+    color: #c9ae85;
+    border-bottom: 1px solid #5e4934;
+    padding: 0 0 9px;
+    margin-bottom: 9px
+}
+
+    .pc-section-title span:last-child {
+        color: #b7a183
+    }
+
+.pc-case {
+    position: relative;
+    width: min(100%,650px);
+    aspect-ratio: 1;
+    margin: auto;
+    background: radial-gradient(ellipse,#52412f55,transparent 70%);
+    isolation: isolate;
+    user-select: none
+}
+
+.pc-case-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none
+}
+
+.pc-slots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none
+}
+
+.pc-slot {
+    position: absolute;
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+    isolation: isolate
+}
+
+    .pc-slot:first-child {
+        z-index: 1
+    }
+
+    .pc-slot:not(:first-child) {
+        z-index: 2
+    }
+
+    .pc-slot.working {
+        z-index: 5
+    }
+
+.pc-target {
+    position: absolute;
+    inset: 0;
+    pointer-events: auto;
+    background: #1c160f66;
+    border: 1.5px dashed #d2b17a;
+    color: #f0d5a7;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font: 700 clamp(9px,1.25vw,14px) 'Cinzel',Georgia,serif;
+    line-height: 1;
+    box-shadow: inset 0 0 10px #0007
+}
+
+    .pc-target span {
+        background: #211810d9;
+        padding: 4px 5px;
+        max-width: 100%
+    }
+
+    .pc-target.blocked {
+        opacity: .45;
+        pointer-events: none
+    }
+
+    .pc-target.match {
+        background: #b99a493d;
+        border: 2px dashed #f4d293;
+        box-shadow: 0 0 12px #edc27888
+    }
+
+    .pc-target.over {
+        background: #d5ba6b66;
+        outline: 2px solid #f0d5a7
+    }
+
+.pc-installed {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 3px #000a)
+}
+
+.pc-fastener {
+    position: absolute;
+    transform: translate(-50%,-50%);
+    width: clamp(22px,3vw,32px);
+    height: clamp(22px,3vw,32px);
+    border-radius: 50%;
+    border: 1px solid #efca8c;
+    background: #2a2118;
+    box-shadow: 0 0 0 2px #19130d,0 0 10px #e2a95a66;
+    color: #f3d39e;
+    display: grid;
+    place-items: center;
+    pointer-events: auto;
+    cursor: pointer;
+    font: 700 15px Georgia,serif;
+    z-index: 3;
+    padding: 0;
+    touch-action: none
+}
+
+    .pc-fastener[data-kind=screw]::before {
+        content: '';
+        width: 55%;
+        height: 55%;
+        border-radius: 50%;
+        background: linear-gradient(135deg,#d9b889,#7f674b);
+        border: 1px solid #e6c597
+    }
+
+    .pc-fastener[data-kind=screw]::after {
+        content: '+';
+        position: absolute;
+        color: #2b2117;
+        font-size: 18px;
+        line-height: 1
+    }
+
+    .pc-fastener.done {
+        border-color: #a7bd8d;
+        background: #344435;
+        color: #d4e4be;
+        box-shadow: none;
+        pointer-events: none;
+        opacity: .78
+    }
+
+        .pc-fastener.done::before, .pc-fastener.done::after {
+            display: none
+        }
+
+    .pc-fastener.over, .pc-fastener:hover:not(.done) {
+        outline: 2px solid #ffe4ad;
+        outline-offset: 2px
+    }
+
+    .pc-fastener[data-kind=lever], .pc-fastener[data-kind=clip] {
+        border-radius: 4px;
+        font-size: 12px
+    }
+
+.pc-tip {
+    font: 13px/1.5 Georgia,serif;
+    color: #bda78c;
+    margin: 10px 0 0
+}
+
+.pc-inventory {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px
+}
+
+.pc-part, .pc-tool {
+    min-width: 0;
+    color: #e3c9a4;
+    border: 1px solid #765638;
+    background: linear-gradient(145deg,#3b2b1d,#251b12);
+    cursor: grab;
+    text-align: center;
+    padding: 8px;
+    touch-action: none;
+    user-select: none;
+    font-family: Georgia,serif
+}
+
+.pc-part {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    min-height: 115px
+}
+
+    .pc-part img {
+        width: 100%;
+        height: 76px;
+        object-fit: contain;
+        pointer-events: none;
+        filter: drop-shadow(0 3px 3px #0007)
+    }
+
+    .pc-part strong {
+        font: 600 12px 'Cinzel',Georgia,serif
+    }
+
+    .pc-part small, .pc-tool small {
+        font: 12px Georgia,serif;
+        color: #bba282;
+        display: block
+    }
+
+    .pc-part.selected, .pc-tool[aria-pressed=true] {
+        border-color: #f0cc8e;
+        box-shadow: inset 0 0 0 1px #f0cc8e;
+        background: #513b24
+    }
+
+    .pc-part:disabled {
+        cursor: default;
+        opacity: .63
+    }
+
+    .pc-part.secured {
+        background: #28382b;
+        border-color: #849c72
+    }
+
+        .pc-part.secured small {
+            color: #c1d4b0
+        }
+
+.tool-title {
+    margin-top: 16px
+}
+
+.pc-tool {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 12px
+}
+
+    .pc-tool img {
+        width: 74px;
+        height: 66px;
+        object-fit: contain;
+        pointer-events: none
+    }
+
+    .pc-tool strong {
+        font: 600 12px 'Cinzel',Georgia,serif;
+        display: block;
+        margin-bottom: 5px
+    }
+
+.pc-feedback {
+    min-height: 48px;
+    padding: 13px 16px;
+    margin-top: 16px;
+    border: 1px solid #765638;
+    background: #1b140e;
+    text-align: center;
+    line-height: 1.4
+}
+
+    .pc-feedback.good {
+        color: #c5d6b6;
+        border-color: #849c72
+    }
+
+    .pc-feedback.bad {
+        color: #e3ad92
+    }
+
+.pc-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 18px 0 0
+}
+
+.pc-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid #98744b;
+    color: #e2c39a;
+    background: #302116;
+    font: 600 13px 'Cinzel',Georgia,serif;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: normal;
+    text-align: center
+}
+
+    .pc-button.primary {
+        background: linear-gradient(135deg,#e5cba2,#b68a56);
+        color: #302014;
+        font-weight: 700
+    }
+
+    .pc-button:hover:not(:disabled) {
+        filter: brightness(1.15)
+    }
+
+    .pc-button:disabled {
+        opacity: .4;
+        cursor: not-allowed
+    }
+
+.pc-scene :focus-visible, .pc-dialog :focus-visible {
+    outline: 2px solid #f5d7a4;
+    outline-offset: 3px
+}
+
+.pc-ready, .pc-locked {
+    text-align: center;
+    background: #263128;
+    border: 1px solid #849c72;
+    color: #d4e4be;
+    padding: 24px;
+    margin-top: 20px
+}
+
+    .pc-ready h2, .pc-locked h2 {
+        font: 600 22px 'Cinzel',Georgia,serif;
+        margin: 0 0 8px
+    }
+
+    .pc-ready p, .pc-locked p {
+        margin: 10px 0;
+        line-height: 1.5
+    }
+
+.pc-locked {
+    background: #261c13;
+    color: #e3c9a4;
+    border-color: #98744b
+}
+
+.pc-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(420px,94vw);
+    max-height: 94dvh;
+    overflow: auto;
+    padding: 22px;
+    background: radial-gradient(ellipse at top,#463322,#241a12);
+    color: #e3c9a4;
+    border: 2px solid #b28b60;
+    box-shadow: 0 20px 60px #000a;
+    text-align: center;
+    font-family: Georgia,serif
+}
+
+    .pc-dialog::backdrop {
+        background: #100c08c9
+    }
+
+.pc-dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px
+}
+
+    .pc-dialog-header small {
+        font: 600 10px 'Cinzel',Georgia,serif;
+        letter-spacing: 1px
+    }
+
+    .pc-dialog-header .pc-button {
+        min-height: 32px;
+        padding: 4px 12px;
+        font-size: 20px
+    }
+
+.pc-dialog h2 {
+    font: 600 20px 'Cinzel',Georgia,serif;
+    margin: 4px 0 10px
+}
+
+.pc-dialog p {
+    font-size: 14px;
+    line-height: 1.5
+}
+
+.pc-dial {
+    position: relative;
+    width: min(220px,68vw);
+    aspect-ratio: 1;
+    margin: 12px auto;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+    background: radial-gradient(circle,#3f3324,#201710 70%);
+    border-radius: 50%;
+    border: 1px solid #98744b
+}
+
+.pc-dial-ring {
+    position: absolute;
+    inset: 13%;
+    border: 2px dashed #ac9369;
+    border-radius: 50%
+}
+
+.pc-screw-head {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 32px;
+    height: 32px;
+    margin: -16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#e2c298,#796247);
+    border: 2px solid #d8b17e;
+    box-shadow: 0 2px 4px #000a
+}
+
+    .pc-screw-head::after {
+        content: '+';
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: #36281b;
+        font: bold 33px/1 Arial
+    }
+
+.pc-dial img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 48%;
+    height: 48%;
+    object-fit: contain;
+    transform-origin: 5% 95%;
+    translate: -5% -95%;
+    pointer-events: none;
+    filter: drop-shadow(2px 3px 3px #0008)
+}
+
+.pc-dialog progress {
+    width: 100%;
+    accent-color: #a7bd8d;
+    height: 14px
+}
+
+.pc-dialog #pcScrewPercent {
+    display: block;
+    margin: 8px 0 14px;
+    font-size: 13px
+}
+
+.pc-dialog #pcHold {
+    width: 100%;
+    touch-action: none;
+    user-select: none
+}
+
+.pc-drag-ghost {
+    position: fixed;
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    z-index: 9999;
+    pointer-events: none;
+    filter: drop-shadow(0 5px 5px #0009);
+    transform: translate(-50%,-50%)
+}
+
+    .pc-drag-ghost.tool {
+        transform: translate(-5%,-95%)
+    }
+
+@media(max-width:760px) {
+    .pc-workbench {
+        grid-template-columns: 1fr
+    }
+
+    .pc-inventory {
+        grid-template-columns: repeat(3,minmax(0,1fr))
+    }
+
+    .pc-part {
+        min-height: 100px
+    }
+
+        .pc-part img {
+            height: 56px
+        }
+
+    .pc-case-panel, .pc-inventory-panel {
+        padding: 8px
+    }
+
+    .pc-hud {
+        padding: 12px;
+        font-size: 10px
+    }
+
+    .pc-panel {
+        margin: 10px auto
+    }
+
+    .pc-fastener {
+        width: 25px;
+        height: 25px
+    }
+
+    .pc-target {
+        font-size: 10px
+    }
+
+    .pc-progress {
+        gap: 8px
+    }
+
+    .pc-tip {
+        font-size: 12px
+    }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+    .pc-installed {
+        animation: pc-snap .22s ease-out
+    }
+
+    @keyframes pc-snap {
+        from {
+            opacity: .35;
+            filter: brightness(1.5)
+        }
+
+        to {
+            opacity: 1
+        }
+    }
+}
+
+/* Keep tools visible beside the workbench; completed fasteners become discreet ticks. */
+.pc-case {
+    width: min(100%,570px)
+}
+
+.pc-slot[data-part=hobbies] .pc-installed, .pc-slot[data-part=travel] .pc-installed, .pc-slot[data-part=boyfriend] .pc-installed, .pc-slot[data-part=future] .pc-installed {
+    object-fit: fill
+}
+
+.pc-fastener.done {
+    width: 17px;
+    height: 17px;
+    font-size: 10px;
+    opacity: .8
+}
+
+.pc-part:disabled.secured {
+    opacity: .85
+}
+
+@media(min-width:761px) {
+    .pc-inventory {
+        grid-template-columns: repeat(3,minmax(0,1fr))
+    }
+
+    .pc-part {
+        min-height: 98px;
+        padding: 6px
+    }
+
+        .pc-part img {
+            height: 58px
+        }
+
+        .pc-part strong {
+            font-size: 11px
+        }
+
+    .pc-heading {
+        margin-bottom: 12px
+    }
+
+        .pc-heading h1 {
+            padding: 9px 20px
+        }
+
+    .pc-panel {
+        margin: 16px auto
+    }
+
+    .pc-tool img {
+        height: 56px;
+        width: 64px
+    }
+}
+
+/* Calibrated case artwork and interaction layers */
+.pc-case {
+    overflow: hidden;
+}
+
+.pc-slot.working {
+    z-index: 2;
+}
+
+.pc-slot[data-part="family"] {
+    z-index: 1;
+}
+
+.pc-slot.selected-target {
+    z-index: 6;
+}
+
+.pc-fitted-art {
+    overflow: visible;
+    filter: none;
+}
+
+.pc-fastener-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 9;
+    pointer-events: none;
+}
+    /* Keep a comfortable hit area, but make the visual screw marker compact. */
+    .pc-fastener-layer .pc-fastener {
+        width: clamp(20px, 3vw, 30px);
+        height: clamp(20px, 3vw, 30px);
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        font-size: 11px;
+        color: #f3d39e;
+    }
+
+        .pc-fastener-layer .pc-fastener[data-kind="screw"]::before {
+            width: 56%;
+            height: 56%;
+            box-shadow: 0 0 0 1px #30251a, 0 0 5px #e2a95a99;
+        }
+
+        .pc-fastener-layer .pc-fastener[data-kind="screw"]::after {
+            font-size: 13px;
+        }
+
+        .pc-fastener-layer .pc-fastener[data-kind="lever"],
+        .pc-fastener-layer .pc-fastener[data-kind="clip"] {
+            background: #37291eeb;
+            border: 1px solid #dfb87b;
+            width: clamp(17px, 2.4vw, 24px);
+            height: clamp(17px, 2.4vw, 24px);
+        }
+        /* The inventory/progress still show secured status; no checkmarks cover finished hardware. */
+        .pc-fastener-layer .pc-fastener.done {
+            display: none;
+        }

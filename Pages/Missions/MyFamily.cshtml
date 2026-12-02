@@ -1,0 +1,82 @@
+﻿@page
+@model Room01.Pages.Missions.MyFamilyModel
+@{
+    Layout = "_GameLayout";
+    ViewData["Title"] = "ROOM 01 - My Family";
+    ViewData["GameChallenge"] = "family";
+    ViewData["GameMission"] = true;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/my-family.css" asp-append-version="true" />
+}
+
+<main class="family-scene">
+    <header class="family-hud">
+        <a asp-page="/ExploreRoom">&#8592; Back to Room</a>
+        <span>MISSION 02 / 07</span>
+    </header>
+    <article class="family-panel">
+        <header class="family-banner"><h1>MY FAMILY</h1><p>COMPLETE THE FAMILY TREE</p></header>
+        <p id="familyDemo" class="family-demo" hidden>Practice version — sample relationships, not actual family information. No permanent reward is awarded in practice.</p>
+        <section id="familyPuzzle">
+            <p class="family-lead">Every face has a story. Select a memory card, then choose the matching relationship and memory in my family tree.</p>
+            <div data-room01-hints="family"></div>
+            <div class="family-tree">
+                <div class="family-root">MY FAMILY</div>
+                <div class="family-branch" aria-hidden="true"></div>
+                <div class="family-slots" id="familySlots" aria-label="Family relationships"></div>
+            </div>
+            <div class="family-progress"><span id="familyCount">0 matched</span><span id="familyMoves">0 attempts</span></div>
+            <progress id="familyProgress" value="0" max="1" aria-label="Matching progress"></progress>
+            <h2 class="family-section-title">Unsorted memories</h2>
+            <div class="family-cards" id="familyCards"></div>
+            <p id="familyStatus" role="status" aria-live="polite">Select a memory card to begin.</p>
+            <button type="button" class="family-secondary" id="familyReset">Restart puzzle</button>
+            <div class="family-reward locked"><span aria-hidden="true">&#128274;</span><div><small>MISSION REWARD</small><h3>Motherboard</h3></div></div>
+        </section>
+        <section id="familySuccess" hidden>
+            <header class="family-success-title">
+                <p>MEMORY 02 — RECOVERED</p>
+                <h2>Our Little World.</h2>
+                <div id="familyIntro" class="family-album-subtitle"></div>
+            </header>
+            <div class="family-album">
+                <div class="family-album-left" id="familyAlbumDetail">
+                    <figure class="family-group-photo" id="familyGroupPhotoBlock" hidden>
+                        <img id="familyGroupPhoto" alt="Our family photo" hidden />
+                        <span id="familyAlbumPhotoFallback" class="family-album-photo-fallback" hidden>Photo unavailable</span>
+                        <figcaption id="familyGroupPhotoCaption"></figcaption>
+                    </figure>
+                    <article class="family-memory" id="familyFavorite" aria-live="polite" aria-atomic="true" hidden>
+                        <small id="familyMemoryLabel">A MEMORY I TREASURE</small>
+                        <h3 id="familyMemoryTitle">Back to Bohol</h3>
+                        <p id="familyFavoriteText"></p>
+                    </article>
+                </div>
+                <section class="family-album-right" aria-label="Select a family member to read their story">
+                    <div class="family-album-list-heading">
+                        <h3>Meet my family</h3>
+                        <button type="button" id="familyShowGroup" class="family-show-group" aria-pressed="true" aria-controls="familyAlbumDetail">Family photo</button>
+                    </div>
+                    <div class="family-profile" id="familyProfiles"></div>
+                </section>
+            </div>
+            <footer class="family-album-footer">
+                <p class="family-album-quote">Home isn't always a place. Sometimes, it's the people we love.</p>
+                <div class="family-album-actions">
+                    <div class="family-reward earned" id="familyReward"><span aria-hidden="true">&#10003;</span><div><small id="familyRewardLabel">ITEM COLLECTED</small><h3>Motherboard</h3><p id="familyRewardText">Added to your inventory.</p></div></div>
+                    <div class="family-actions"><a asp-page="/ExploreRoom" class="menu-button family-return">RETURN TO ROOM &#9654;</a><button type="button" class="family-secondary" id="familyReplay">Replay puzzle</button></div>
+                </div>
+            </footer>
+        </section>
+    </article>
+</main>
+
+@section DataScripts {
+    <script src="~/js/family-data.js" asp-append-version="true"></script>
+}
+
+@section Scripts {
+    <script src="~/js/my-family.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,106 @@
+﻿@page
+@model Room01.Pages.Missions.PlacesModel
+@{
+    Layout = "_GameLayout";
+    ViewData["Title"] = "ROOM 01 - Places I've Been";
+    ViewData["GameChallenge"] = "travel";
+    ViewData["GameMission"] = true;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/places.css" asp-append-version="true" />
+}
+
+<main class="travel-scene">
+    <header class="travel-hud"><a asp-page="/ExploreRoom">&#8592; Back to Room</a><span>MISSION 04 / 07</span></header>
+    <section class="travel-panel">
+        <header class="travel-banner"><h1>Places I've Been</h1><p>The Memory Road Trip</p></header>
+        <section id="roadGame">
+            <p class="travel-instructions">Steer your car, dodge the rocks and barriers, and collect three postcards to recover my travel memories.</p>
+            <div data-room01-hints="travel"></div>
+            <div class="road-layout">
+                <div class="road-column">
+                    <div class="road-frame">
+                        <canvas id="roadCanvas" width="420" height="500" aria-label="Top-down three-lane driving game. Use left and right arrows or steering buttons to collect postcards.">Your browser needs Canvas support.</canvas>
+                        <div class="road-overlay" id="roadOverlay"><span>THE MEMORY ROAD TRIP</span><h2 id="roadOverlayTitle">Ready for the road?</h2><p id="roadOverlayText">Collect the golden postcards. Each one opens a new destination.</p><button id="roadStart" type="button" class="travel-button">START JOURNEY</button></div>
+                    </div>
+                    <div class="road-controls"><button id="roadLeft" type="button" class="travel-button" aria-label="Steer left">&#8592; LEFT</button><button id="roadRight" type="button" class="travel-button" aria-label="Steer right">RIGHT &#8594;</button></div>
+                </div>
+                <aside class="road-sidebar">
+                    <span class="travel-kicker">CURRENT CHECKPOINT</span><h2 id="roadCheckpoint">Bohol</h2><p id="roadTheme">Countryside roads</p>
+                    <div class="road-stat"><span>POSTCARDS</span><strong id="roadCount">0 / 3</strong></div><progress id="roadProgress" max="3" value="0"></progress>
+                    <ol id="roadStops" class="road-stops"></ol>
+                    <div class="road-note"><h3>How to drive</h3><p>Use A / D, the arrow keys, or the steering buttons. The car moves forward automatically. Obstacles briefly slow you down; missed postcards will return.</p></div>
+                    <p id="roadStatus" role="status" aria-live="polite">Start when you're ready.</p>
+                    <div class="road-actions"><button id="roadPause" class="travel-button" type="button" disabled>PAUSE</button><button id="roadRestart" class="travel-button" type="button">RESTART</button></div>
+                </aside>
+            </div>
+            <div class="travel-reward"><span class="travel-reward-icon" aria-hidden="true">&#128274;</span><div><small>MISSION REWARD</small><h3>Network Adapter</h3><p>Collect all three postcards.</p></div></div>
+        </section>
+        <section id="travelSuccess" hidden>
+            <header class="journal-heading">
+                <p>MEMORY 04 — RECOVERED</p>
+                <h2 id="travelMemoryTitle">The Roads I Took.</h2>
+                <span id="travelMemorySubtitle">Every destination holds a piece of my story.</span>
+            </header>
+            <div id="travelMapView">
+                <div class="travel-map" role="group" aria-label="Decorative memory map: choose a destination">
+                    <svg class="travel-map-art" viewBox="0 0 800 340" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <pattern id="travelGrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#a58b63" stroke-width=".7" opacity=".35" /></pattern>
+                            <pattern id="travelWaves" width="60" height="22" patternUnits="userSpaceOnUse"><path d="M2 12q8 -6 16 0t16 0t16 0" fill="none" stroke="#8d9a89" opacity=".38" /></pattern>
+                        </defs>
+                        <rect width="800" height="340" fill="url(#travelGrid)" />
+                        <rect width="800" height="340" fill="url(#travelWaves)" />
+                        <g fill="#b9b58b" stroke="#8e8966" stroke-width="1.5">
+                            <path d="M0 0H220L208 29 235 51 204 78 172 82 150 116 98 129 77 166 30 177 0 158Z" />
+                            <path d="M800 0H621L596 29 614 56 573 79 595 107 656 104 678 132 737 149 800 127Z" />
+                            <path d="M800 340H310L335 306 374 291 390 261 446 250 480 274 532 260 557 225 598 230 636 201 681 221 716 199 765 227 800 220Z" />
+                        </g>
+                        <g stroke="#8e8966" fill="none" opacity=".8">
+                            <path d="M21 30L75 20 110 40 155 21M32 65L55 42 78 65 101 39 128 65M646 28L666 12 685 28 707 10 728 28M566 303L587 277 608 303 631 280 655 303" />
+                            <path d="M8 8H792V332H8Z" stroke="#98764e" />
+                        </g>
+                        <path d="M176 82C285 22 338 180 536 153S553 280 300 258" stroke="#78573c" stroke-width="4" stroke-dasharray="9 9" stroke-linecap="round" fill="none" />
+                        <g transform="translate(728 61)" stroke="#795b3e" fill="none">
+                            <circle r="26" /><circle r="20" /><path d="M0 -32V32M-32 0H32M-18 -18L18 18M-18 18L18 -18" /><path d="M0 -25L6 0 0 25 -6 0Z" fill="#795b3e" /><text x="0" y="-37" text-anchor="middle" fill="#795b3e" stroke="none" font-size="12" font-family="Georgia">N</text>
+                        </g>
+                    </svg>
+                    <div id="travelMapPins" class="travel-map-pins"></div>
+                    <span class="travel-map-note">My little adventures · Illustrated map</span>
+                </div>
+                <p class="travel-map-instruction">Select a destination to uncover its memory.</p>
+            </div>
+            <div id="travelDetailView" hidden>
+                <div class="travel-detail-top"><button id="travelBackMap" type="button" class="travel-button">&#8592; BACK TO MAP</button><span id="travelDetailNumber"></span></div>
+                <article class="travel-passport" aria-labelledby="travelDestinationName">
+                    <div id="travelDetailPhoto" class="travel-detail-photo"></div>
+                    <div class="travel-passport-info">
+                        <div class="travel-passport-stamp" aria-hidden="true"><small>TRAVEL MEMORIES</small><strong id="travelStamp"></strong><small>PHILIPPINES</small></div>
+                        <h3 id="travelDestinationName"></h3>
+                        <p id="travelDestinationDate" class="travel-destination-meta"></p>
+                        <p id="travelDestinationWith" class="travel-destination-meta"></p>
+                        <h4 id="travelDestinationTitle"></h4>
+                        <p id="travelDestinationStory"></p>
+                    </div>
+                </article>
+            </div>
+            <p class="travel-memory-quote">More places to discover, more memories to make...</p>
+            <footer class="travel-memory-actions">
+                <div class="travel-collected">
+                    <svg class="travel-collected-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 8a14 14 0 0 1 18 0M6 12a9 9 0 0 1 12 0M9 16a4.5 4.5 0 0 1 6 0" /><circle cx="12" cy="20" r="1" fill="currentColor" /></svg>
+                    <div><span>ITEM COLLECTED</span><h3>Network Adapter</h3></div>
+                </div>
+                <div class="travel-memory-buttons"><button class="menu-button travel-memory-button" type="button" id="roadReplay">REPLAY GAME</button><a asp-page="/ExploreRoom" class="menu-button travel-memory-button">RETURN TO ROOM &#9654;</a></div>
+            </footer>
+        </section>
+    </section>
+</main>
+
+@section DataScripts {
+    <script src="~/js/places-data.js" asp-append-version="true"></script>
+}
+
+@section Scripts {
+    <script src="~/js/places.js" asp-append-version="true"></script>
+}

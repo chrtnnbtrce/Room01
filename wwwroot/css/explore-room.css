@@ -1,0 +1,866 @@
+﻿/* ==============================
+   EXPLORE ROOM LAYOUT
+============================== */
+
+.explore-scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    background: #100c09;
+    color: #dfc5a2;
+    overflow: hidden;
+}
+
+/* ==============================
+   TOP GAME HUD
+============================== */
+
+.room-hud {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px 28px;
+    background: linear-gradient( 180deg, #2c2016, #17110c );
+    border-bottom: 1px solid #917049;
+}
+
+.room-brand h1 {
+    font-family: 'Cinzel Decorative', Georgia, serif;
+    font-size: 26px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+    .room-brand h1 span {
+        color: #bd945d;
+    }
+
+.room-brand p {
+    font-family: 'Allura', cursive;
+    font-size: 23px;
+    line-height: 1;
+}
+
+.room-objective {
+    text-align: center;
+}
+
+.objective-label {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #a98b66;
+}
+
+.room-objective p {
+    margin-top: 4px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    color: #e0cdb0;
+}
+
+/* ==============================
+   HUD ACTIONS
+============================== */
+
+.hud-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.component-counter {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+
+    .component-counter small {
+        display: block;
+        font-size: 9px;
+        letter-spacing: 1px;
+        font-weight: 400;
+    }
+
+.hud-button {
+    padding: 10px 16px;
+    border: 1px solid #99734b;
+    background: #302217;
+    color: #dfc5a2;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+    .hud-button:hover {
+        background: #59412a;
+    }
+
+/* ==============================
+   BEDROOM ENVIRONMENT
+============================== */
+
+/* ==============================
+   BEDROOM ENVIRONMENT
+============================== */
+
+.room-viewport {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    display: block;
+    overflow: hidden;
+    background: #100c09;
+}
+
+.room-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    aspect-ratio: auto;
+}
+
+.room-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* ==============================
+   INTERACTIVE OBJECT MARKERS
+============================== */
+
+.room-hotspot {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, -50%);
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e0bd88;
+    border-radius: 50%;
+    background: rgba(28, 20, 13, 0.88);
+    color: #e4c69d;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 2;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+    .room-hotspot:hover,
+    .room-hotspot:focus-visible {
+        transform: translate(-50%, -50%) scale(1.15);
+        background: #c9a575;
+        color: #302014;
+        z-index: 4;
+    }
+
+    .room-hotspot:focus-visible {
+        outline: 2px solid #fff1d9;
+        outline-offset: 3px;
+    }
+
+    /* Object Name Tooltip */
+
+    .room-hotspot small {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 7px 12px;
+        border: 1px solid #98744b;
+        background: #21170f;
+        color: #e5d0b1;
+        font-family: Georgia, serif;
+        font-size: 12px;
+        font-weight: 400;
+        white-space: nowrap;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+    }
+
+    .room-hotspot:hover small,
+    .room-hotspot:focus-visible small {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Completed Mission */
+
+    .room-hotspot.completed {
+        background: #344b38;
+        border-color: #a0bd8c;
+        color: #d4e4be;
+    }
+
+/* ==============================
+   COMPUTER AND DOOR MARKERS
+============================== */
+
+.special-hotspot {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+}
+
+    .special-hotspot svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .special-hotspot.available {
+        background: #344b38;
+        border-color: #a0bd8c;
+    }
+
+/* ==============================
+   INVENTORY BAR
+============================== */
+
+.inventory-bar {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 12px 24px;
+    background: linear-gradient( 180deg, #251b13, #140e0a );
+    border-top: 1px solid #917049;
+}
+
+.inventory-heading h2 {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 17px;
+    color: #dbb988;
+}
+
+.inventory-heading p {
+    margin-top: 3px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #ad906e;
+}
+
+.inventory-items {
+    display: flex;
+    gap: 10px;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.inventory-slot {
+    width: 82px;
+    min-width: 68px;
+    height: 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid #6f5438;
+    background: radial-gradient( ellipse at center, #302319, #18110c );
+    color: #8e7961;
+}
+
+    .inventory-slot svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .inventory-slot span {
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .inventory-slot.collected {
+        background: #29392c;
+        border-color: #93ac7e;
+        color: #d4e4be;
+    }
+
+/* ==============================
+   MISSION PREVIEW DIALOG
+============================== */
+
+.room-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(560px, 90vw);
+    max-height: 90dvh;
+    margin: auto;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: #dfc5a2;
+    overflow: auto;
+}
+
+    .room-dialog::backdrop {
+        background: rgba(8, 6, 4, 0.65);
+        backdrop-filter: blur(3px);
+    }
+
+.mission-panel {
+    position: relative;
+    padding: 38px 32px 28px;
+    text-align: center;
+    background: radial-gradient( ellipse at top left, #46301d, #241a12 55%, #18120d );
+    border: 3px solid #88633e;
+    outline: 1px solid #c2a079;
+    outline-offset: -9px;
+}
+
+.mission-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    background: #c4a071;
+    color: #302014;
+    border: 1px solid #bc9768;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.mission-label {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #bba07b;
+}
+
+.mission-panel h2 {
+    margin: 14px 0 22px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(22px, 3vw, 32px);
+    color: #e3c79f;
+}
+
+.mission-paper {
+    padding: 24px;
+    background: radial-gradient( ellipse at center, #e7cda5, #b78d5b );
+    color: #302014;
+    clip-path: polygon( 2% 1%, 25% 3%, 50% 0%, 75% 2%, 98% 1%, 100% 25%, 98% 50%, 100% 75%, 97% 98%, 75% 96%, 50% 100%, 25% 97%, 1% 98%, 3% 75%, 0% 50%, 2% 25% );
+}
+
+    .mission-paper h3 {
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    .mission-paper p {
+        font-family: Georgia, serif;
+        font-size: 17px;
+        line-height: 1.6;
+        white-space: pre-line;
+    }
+
+.mission-reward {
+    margin: 22px 0;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 14px;
+    color: #d6b583;
+}
+
+.mission-return {
+    width: 80%;
+    max-width: 300px;
+    margin: auto;
+    font-size: 17px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+
+    .room-hud {
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        gap: 10px;
+    }
+
+    .room-objective {
+        order: 3;
+        width: 100%;
+    }
+
+    .room-brand h1 {
+        font-size: 20px;
+    }
+
+    .room-brand p {
+        font-size: 18px;
+    }
+
+    .hud-actions {
+        gap: 7px;
+    }
+
+    .hud-button {
+        padding: 8px;
+        font-size: 10px;
+    }
+
+    .component-counter {
+        font-size: 16px;
+    }
+
+    .inventory-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .inventory-heading {
+        text-align: center;
+    }
+
+    .inventory-items {
+        justify-content: flex-start;
+    }
+
+    .inventory-slot {
+        height: 58px;
+    }
+
+    .mission-panel {
+        padding: 35px 20px 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .room-hotspot,
+    .room-hotspot small,
+    .hud-button {
+        transition: none;
+    }
+}
+
+
+/* Mobile bedroom exploration */
+
+@media (max-width: 768px) {
+
+    .room-viewport {
+        display: flex;
+        overflow: auto;
+    }
+
+    .room-stage {
+        flex: 0 0 auto;
+        width: 960px;
+        height: 540px;
+        margin: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .room-background {
+        object-fit: contain;
+    }
+}
+
+/* Razor links retain the existing hotspot appearance. */
+a.room-hotspot {
+    text-decoration: none;
+}
+
+/* Sequential mission states: preserve all existing hotspot coordinates. */
+.room-hotspot.mission-locked {
+    background: #292521;
+    border-color: #82735e;
+    color: #a89c89;
+    cursor: pointer;
+}
+
+    .room-hotspot.mission-locked:hover, .room-hotspot.mission-locked:focus-visible {
+        background: #42382d;
+        color: #e5d0b1;
+    }
+
+    .room-hotspot.mission-locked::after {
+        content: "";
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        right: -5px;
+        bottom: -4px;
+        border-radius: 3px;
+        background: #9f896a;
+        box-shadow: 0 1px 3px #15100c;
+    }
+
+    .room-hotspot.mission-locked::before {
+        content: "";
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border: 2px solid #9f896a;
+        border-radius: 6px 6px 0 0;
+        right: -3px;
+        bottom: 5px;
+    }
+
+.room-hotspot.mission-next {
+    border: 2px solid #eac690;
+    box-shadow: 0 0 0 3px #eac69040, 0 3px 8px #0009;
+}
+
+/* Component inventory — actual recovered game artwork. */
+.inventory-bar {
+    gap: clamp(8px, 1.8vw, 25px);
+    padding-block: 8px;
+}
+
+.inventory-items {
+    gap: 8px;
+    padding: 2px;
+}
+
+.inventory-slot {
+    flex: 0 0 84px;
+    min-width: 84px;
+    height: 91px;
+    gap: 3px;
+    padding: 4px;
+}
+
+    .inventory-slot .inventory-component-image {
+        display: block;
+        width: 63px;
+        height: 44px;
+        object-fit: contain;
+        filter: drop-shadow(0 2px 3px #0008);
+    }
+
+    .inventory-slot svg {
+        width: 24px;
+        height: 44px;
+    }
+
+    .inventory-slot .inventory-status {
+        font: 10px Georgia, serif;
+        color: #a99883;
+    }
+
+    .inventory-slot.collected .inventory-status {
+        color: #b5cba2;
+    }
+
+    .inventory-slot .inventory-fallback {
+        height: 44px;
+        display: grid;
+        place-items: center;
+        font-size: 23px;
+    }
+
+.inventory-time {
+    margin-top: 7px;
+    color: #c7ac89;
+    font: 10px Georgia, serif;
+    white-space: nowrap;
+}
+
+    .inventory-time strong {
+        font: 700 12px ui-monospace, Consolas, monospace;
+        color: #e8d1af;
+    }
+
+@media (max-width:768px), (max-height:650px) {
+    .inventory-slot {
+        flex-basis: 72px;
+        min-width: 72px;
+        height: 70px;
+        gap: 2px;
+    }
+
+        .inventory-slot .inventory-component-image {
+            width: 52px;
+            height: 31px;
+        }
+
+        .inventory-slot svg, .inventory-slot .inventory-fallback {
+            height: 31px;
+        }
+
+        .inventory-slot .inventory-status {
+            font-size: 9px;
+        }
+
+    .inventory-time {
+        margin-top: 3px;
+    }
+}
+
+/* Step 32 — Interactive Memory Journal (scoped to the room dialog). */
+.journal-dialog {
+    width: min(860px, 94vw);
+    max-height: 90dvh;
+    color: #e6cba6;
+    overscroll-behavior: contain;
+}
+
+.journal-panel {
+    position: relative;
+    padding: clamp(20px, 4vw, 36px);
+    border: 3px solid #89663e;
+    outline: 1px solid #c29d68;
+    outline-offset: -9px;
+    background: radial-gradient(ellipse at top left, #493421, #241a12 60%, #18120d);
+}
+
+.journal-heading {
+    text-align: center;
+    padding: 0 28px 18px;
+}
+
+.journal-kicker {
+    font: 600 11px/1.5 'Cinzel', Georgia, serif;
+    letter-spacing: 1.3px;
+    color: #c6a477;
+}
+
+.journal-heading h2 {
+    font: 400 clamp(36px, 6vw, 58px)/1.1 'Allura', cursive;
+    margin: 8px 0 4px;
+}
+
+.journal-heading > p:last-child {
+    font: italic 16px Georgia, serif;
+    color: #c4ad90;
+}
+
+.journal-summary {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 8px 18px;
+    padding: 14px 16px;
+    border: 1px solid #91704a;
+    background: #30271c;
+}
+
+    .journal-summary strong {
+        font: 700 22px 'Cinzel', Georgia, serif;
+        color: #d4e4be;
+    }
+
+    .journal-summary span {
+        display: block;
+        font: 12px Georgia, serif;
+        color: #c9b69c;
+    }
+
+    .journal-summary progress {
+        width: 100%;
+        height: 9px;
+        accent-color: #a6b88c;
+    }
+
+#journalObjective {
+    grid-column: 1 / -1;
+    color: #d8bf9a;
+    font: 14px/1.5 Georgia, serif;
+}
+
+.journal-entries {
+    display: grid;
+    gap: 9px;
+    margin: 18px 0;
+}
+
+.journal-entry {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid #795c3c;
+    background: #33271b;
+}
+
+.journal-recovered {
+    background: linear-gradient(100deg, #334032, #292a20);
+    border-color: #778965;
+}
+
+.journal-available {
+    border-color: #c6a477;
+    background: #473522;
+}
+
+.journal-locked {
+    background: #28221a;
+    border-color: #584a38;
+}
+
+.journal-art {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 64px;
+    background: #1e1a14;
+    border: 1px solid #6c573c;
+    color: #ad987b;
+}
+
+    .journal-art img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 3px;
+    }
+
+    .journal-art svg {
+        width: 28px;
+        height: 28px;
+    }
+
+.journal-number {
+    font: 700 28px 'Cinzel', Georgia, serif;
+    color: #e3c497;
+}
+
+.journal-copy {
+    min-width: 0;
+}
+
+    .journal-copy h3 {
+        font: 600 17px/1.35 'Cinzel', Georgia, serif;
+        margin: 3px 0;
+        overflow-wrap: anywhere;
+    }
+
+.journal-detail {
+    font: 14px/1.45 Georgia, serif;
+    color: #ceb99b;
+}
+
+.journal-recovered .journal-kicker {
+    color: #b5cba2;
+}
+
+.journal-locked .journal-kicker, .journal-locked .journal-detail, .journal-lock-label {
+    color: #aa9983;
+}
+
+.journal-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 8px 12px;
+    color: #e6cba6;
+    background: #2b2117;
+    border: 1px solid #9e7d52;
+    font: 700 11px/1.4 'Cinzel', Georgia, serif;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+    .journal-button:hover {
+        background: #59432b;
+    }
+
+    .journal-button:focus-visible {
+        outline: 2px solid #efd2a0;
+        outline-offset: 3px;
+    }
+
+.journal-primary {
+    background: #d9b781;
+    color: #302116;
+}
+
+    .journal-primary:hover {
+        background: #ebcb99;
+    }
+
+.journal-lock-label {
+    font: 12px 'Cinzel', Georgia, serif;
+    padding: 0 10px;
+}
+
+.journal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.journal-dialog [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .journal-entry {
+        grid-template-columns: 56px minmax(0, 1fr);
+        gap: 9px;
+        padding: 9px;
+    }
+
+    .journal-art {
+        width: 56px;
+        height: 56px;
+    }
+
+    .journal-entry > .journal-button, .journal-entry > .journal-lock-label {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .journal-copy h3 {
+        font-size: 15px;
+    }
+
+    .journal-detail {
+        font-size: 13px;
+    }
+
+    .journal-summary {
+        gap: 8px;
+    }
+}
+
+.journal-art {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    overflow: hidden;
+}
+
+    .journal-art img {
+        min-width: 0;
+        min-height: 0;
+    }

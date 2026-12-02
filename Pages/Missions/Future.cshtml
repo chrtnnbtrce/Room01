@@ -1,0 +1,79 @@
+﻿@page
+@model Room01.Pages.Missions.FutureModel
+@{
+    Layout = "_GameLayout";
+    ViewData["Title"] = "ROOM 01 - Dreams and Future Plans";
+    ViewData["GameChallenge"] = "future";
+    ViewData["GameMission"] = true;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/future.css" asp-append-version="true" />
+}
+
+<main class="fut-scene">
+    <header class="fut-hud"><a asp-page="/ExploreRoom">&#8592; Back to Room</a><span>MISSION 07 / 07</span></header>
+    <section class="fut-panel">
+        <header class="fut-banner"><h1>Dreams &amp; Future Plans</h1><p>Decode My Future</p></header>
+        <section id="futGame">
+            <p class="fut-instructions">Four encrypted memories hold the future I dream of. Use the binary reference guide to decode each word.</p>
+            <div data-room01-hints="future"></div>
+            <div class="fut-stats"><strong id="futCount">0 / 4 decoded</strong><progress id="futProgress" max="4" value="0" aria-label="Decoded memories"></progress><span id="futAttempts">0 attempts</span></div>
+            <div class="fut-console">
+                <div class="fut-terminal">
+                    <header class="fut-terminal-head"><span>ROOM01_TERMINAL</span><span class="fut-led" aria-hidden="true"></span></header>
+                    <p class="fut-terminal-line">&gt; Encrypted memory detected.</p>
+                    <small id="futRound"></small>
+                    <h2 id="futCodeTitle"></h2>
+                    <div id="futBinary" class="fut-binary" aria-label="Binary code"></div>
+                    <p id="futClue" class="fut-clue"></p>
+                    <form id="futForm">
+                        <label for="futAnswer">ENTER DECODED WORD</label>
+                        <input id="futAnswer" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="TYPE YOUR ANSWER" />
+                        <button class="fut-decrypt" id="futSubmit" type="submit">DECRYPT MEMORY</button>
+                    </form>
+                    <p id="futStatus" role="status" aria-live="polite">Ready to decode.</p>
+                    <button type="button" id="futNext" class="fut-decrypt" hidden>CONTINUE &#8594;</button>
+                </div>
+                <aside class="fut-guide"><h2>Binary Reference Guide</h2><p>Each group of eight digits represents one uppercase letter. Select a letter to add it to your answer, or type it directly.</p><div id="futAlphabet" class="fut-alphabet"></div></aside>
+            </div>
+            <div id="futRounds" class="fut-rounds" aria-label="Code progress"></div>
+            <div class="fut-actions"><button id="futClear" class="fut-button" type="button">Clear answer</button><button id="futRestart" class="fut-button" type="button">Restart decoding</button></div>
+            <div class="fut-reward"><span aria-hidden="true">&#128274;</span><div><small>MISSION REWARD</small><h3>Solid State Drive — SSD</h3><p>Decode all four memories.</p></div></div>
+        </section>
+        <section id="futSuccess" hidden>
+            <header class="fut-success-heading">
+                <p>MEMORY 07 — RECOVERED</p>
+                <h2 id="futMemoryTitle" tabindex="-1">The Museum of My Future.</h2>
+                <span id="futMemorySubtitle">A collection of memories I haven't made yet.</span>
+            </header>
+            <section id="futGallery" aria-label="Future dream exhibits">
+                <div class="fut-museum-wall"><div id="futCards" class="fut-cards"></div></div>
+                <p class="fut-memory-caption">Select a framed photograph to explore its story.</p>
+            </section>
+            <section id="futExhibit" hidden>
+                <div class="fut-exhibit-top">
+                    <button type="button" id="futBackGallery" class="fut-button">&#8592; BACK TO GALLERY</button>
+                    <span id="futExhibitNumber"></span>
+                </div>
+                <article id="futDetail" class="fut-exhibit-paper"></article>
+            </section>
+            <p class="fut-memory-quote">One day, these will no longer be just dreams.</p>
+            <footer class="fut-memory-actions">
+                <div class="fut-collected">
+                    <svg class="fut-collected-icon" viewBox="0 0 64 50" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="5" y="3" width="54" height="44" rx="3" /><rect x="15" y="12" width="34" height="25" rx="2" /><circle cx="10" cy="8" r="1" /><circle cx="54" cy="8" r="1" /><circle cx="10" cy="42" r="1" /><circle cx="54" cy="42" r="1" /><text x="32" y="28" font-size="12" text-anchor="middle" fill="currentColor" stroke="none">SSD</text></svg>
+                    <div><span>ITEM COLLECTED</span><h3>SSD — Solid State Drive</h3></div>
+                </div>
+                <div class="fut-memory-buttons"><button id="futReplay" class="menu-button fut-memory-button" type="button">REPLAY PUZZLE</button><a asp-page="/ExploreRoom" class="menu-button fut-memory-button">RETURN TO ROOM &#9654;</a></div>
+            </footer>
+        </section>
+    </section>
+</main>
+
+@section DataScripts {
+    <script src="~/js/future-data.js" asp-append-version="true"></script>
+}
+
+@section Scripts {
+    <script src="~/js/future.js" asp-append-version="true"></script>
+}

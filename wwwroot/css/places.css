@@ -1,0 +1,708 @@
+﻿/* Mission 04 — vintage road trip and travel journal */
+.travel-scene {
+    color: #dfc39b;
+    font: 16px Georgia,serif;
+    background: linear-gradient(#100b07c9,#100b07e8),url('../images/explore-room-bg.png') center/cover fixed;
+}
+
+.travel-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px clamp(16px,3vw,40px);
+    background: #251a11;
+    border-bottom: 1px solid #765638;
+    font: 600 12px 'Cinzel',Georgia,serif;
+    letter-spacing: 1px
+}
+
+    .travel-hud a {
+        color: inherit;
+        text-decoration: none
+    }
+
+        .travel-hud a:hover {
+            text-decoration: underline
+        }
+
+.travel-panel {
+    width: min(1080px,94%);
+    margin: 24px auto;
+    padding: clamp(16px,3vw,34px);
+    border: 3px solid #88633e;
+    outline: 1px solid #c2a079;
+    outline-offset: -8px;
+    background: repeating-linear-gradient(115deg,#ffffff03 0 1px,transparent 1px 5px),radial-gradient(ellipse at top left,#46301d,#241a12 55%,#18120d);
+    box-shadow: 0 18px 45px #0008
+}
+
+.travel-banner {
+    text-align: center;
+    margin: 0 auto 18px;
+    padding: 14px 22px;
+    width: min(640px,100%);
+    background: radial-gradient(ellipse,#e5c9a0,#b68d5d);
+    color: #302014;
+    clip-path: polygon(2% 0,25% 2%,50% 0,75% 2%,98% 0,97% 24%,100% 50%,97% 76%,98% 100%,75% 98%,50% 100%,25% 98%,2% 100%,3% 76%,0 50%,3% 24%)
+}
+
+    .travel-banner h1 {
+        font: 700 clamp(25px,4vw,39px) 'Cinzel',Georgia,serif
+    }
+
+    .travel-banner p {
+        font: 600 11px 'Cinzel',Georgia,serif;
+        letter-spacing: 2px;
+        margin-top: 5px
+    }
+
+.travel-instructions {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 18px;
+    line-height: 1.5
+}
+
+.road-layout {
+    display: grid;
+    grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
+    gap: clamp(15px,3vw,36px);
+    align-items: center;
+    max-width: 880px;
+    margin: auto
+}
+
+.road-column {
+    min-width: 0;
+    max-width: 450px;
+    width: 100%;
+    margin: auto
+}
+
+.road-frame {
+    position: relative;
+    border: 5px solid #8d6843;
+    outline: 1px solid #d2af7b;
+    box-shadow: 0 6px 18px #0008;
+    background: #33271d;
+    overflow: hidden
+}
+
+    .road-frame canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 420/500
+    }
+
+.road-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 14px;
+    padding: 18px;
+    background: #1b130ee6
+}
+
+    .road-overlay span, .travel-kicker {
+        font: 600 11px 'Cinzel',Georgia,serif;
+        letter-spacing: 2px;
+        color: #c6a477
+    }
+
+    .road-overlay h2, .road-sidebar h2 {
+        font: 700 clamp(23px,3vw,32px) 'Cinzel',Georgia,serif
+    }
+
+    .road-overlay p, .road-sidebar p {
+        line-height: 1.6
+    }
+
+.road-controls, .road-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 12px
+}
+
+    .road-controls button {
+        flex: 1;
+        touch-action: manipulation;
+        min-height: 44px
+    }
+
+.travel-button {
+    border: 1px solid #98744b;
+    background: #332419;
+    color: #e1c5a0;
+    padding: 10px 16px;
+    font: 600 12px 'Cinzel',Georgia,serif;
+    cursor: pointer;
+    min-height: 40px
+}
+
+    .travel-button:hover:not(:disabled) {
+        background: #5a402b
+    }
+
+    .travel-button:disabled {
+        opacity: .45;
+        cursor: default
+    }
+
+.travel-scene :is(button, a):focus-visible {
+    outline: 2px solid #f5d59c;
+    outline-offset: 3px
+}
+
+.road-sidebar {
+    display: grid;
+    gap: 12px
+}
+
+.road-stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #765638;
+    padding-top: 12px;
+    font-family: 'Cinzel',Georgia,serif
+}
+
+    .road-stat strong {
+        font-size: 24px
+    }
+
+.road-sidebar progress {
+    width: 100%;
+    height: 10px;
+    accent-color: #b99b70
+}
+
+.road-stops {
+    list-style: none;
+    display: grid;
+    gap: 6px
+}
+
+    .road-stops li {
+        padding: 10px;
+        border: 1px solid #765638;
+        background: #21180f;
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        font-size: 14px
+    }
+
+        .road-stops li.collected {
+            background: #29382b;
+            color: #d4e4be;
+            border-color: #849c72
+        }
+
+.road-note {
+    padding: 15px;
+    border: 1px solid #765638;
+    background: #1c150f
+}
+
+    .road-note h3 {
+        font: 600 14px 'Cinzel',Georgia,serif;
+        margin-bottom: 6px
+    }
+
+    .road-note p, #roadStatus {
+        font-size: 14px
+    }
+
+#roadStatus {
+    min-height: 42px;
+    font-style: italic
+}
+
+.road-actions {
+    justify-content: flex-start;
+    margin: 0
+}
+
+.travel-reward {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    border: 1px solid #765638;
+    padding: 18px;
+    margin: 22px 0 0;
+    background: #18120d
+}
+
+.travel-reward-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 30px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0
+}
+
+.travel-reward small {
+    font: 600 10px 'Cinzel',Georgia,serif;
+    letter-spacing: 2px
+}
+
+.travel-reward h3 {
+    font: 700 22px 'Cinzel',Georgia,serif;
+    margin: 4px 0
+}
+
+.travel-reward p {
+    font-size: 14px
+}
+
+/* Recovered memory — The Roads I Took / Miles of Memories. */
+.travel-scene:has(#travelSuccess:not([hidden])) {
+    display: flex;
+    flex-direction: column;
+}
+
+    .travel-scene:has(#travelSuccess:not([hidden])) .travel-hud {
+        flex: 0 0 auto;
+    }
+
+.travel-panel:has(#travelSuccess:not([hidden])) {
+    width: min(1000px, 94%);
+    margin: auto;
+    flex: 0 0 auto;
+    padding: clamp(16px, 3vh, 30px) clamp(20px, 3vw, 36px);
+}
+
+    .travel-panel:has(#travelSuccess:not([hidden])) > .travel-banner {
+        display: none;
+    }
+
+.journal-heading {
+    text-align: center;
+    margin: 0 0 12px;
+}
+
+    .journal-heading p {
+        font: 600 11px 'Cinzel', Georgia, serif;
+        letter-spacing: 3px;
+        color: #a9bf91;
+    }
+
+    .journal-heading h2 {
+        font: 400 clamp(36px, 5vh, 54px)/1.12 'Allura', cursive;
+    }
+
+    .journal-heading span {
+        font-style: italic;
+        font-size: 14px;
+    }
+
+.travel-map {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    height: clamp(225px, 48vh, 390px);
+    border: 2px solid #9f7d52;
+    background: radial-gradient(ellipse at 45% 40%, #ead5ae, #c1a277);
+    box-shadow: inset 0 0 30px #74533345;
+}
+
+.travel-map-art, .travel-map-pins {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.travel-map-pin {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transform: translate(-18px, -50%);
+    border: 0;
+    background: transparent;
+    padding: 4px;
+    cursor: pointer;
+    font: 600 17px Georgia, serif;
+    color: #563823;
+}
+
+.travel-pin-bohol {
+    left: 22%;
+    top: 24.1%;
+}
+
+.travel-pin-anjo {
+    left: 67%;
+    top: 45%;
+}
+
+.travel-pin-cordova {
+    left: 37.5%;
+    top: 75.9%;
+}
+
+.travel-pin-number {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: 2px solid #f0dbb5;
+    border-radius: 50%;
+    color: #f6e3c0;
+    background: #8b543a;
+    box-shadow: 0 2px 5px #51342255;
+    font: 600 12px 'Cinzel', Georgia, serif;
+}
+
+.travel-pin-label {
+    background: #e5cda8ed;
+    padding: 6px 10px;
+    border: 1px solid #a3855f;
+    border-radius: 2px;
+    white-space: nowrap;
+}
+
+.travel-map-pin:hover .travel-pin-number, .travel-map-pin:focus-visible .travel-pin-number {
+    background: #643925;
+}
+
+.travel-map-pin:hover .travel-pin-label {
+    background: #f4dfbc;
+}
+
+.travel-map-pin:focus-visible {
+    outline-color: #67452c;
+}
+
+.travel-map-note {
+    position: absolute;
+    right: 15px;
+    bottom: 11px;
+    color: #6f5138;
+    font: italic 12px Georgia, serif;
+    pointer-events: none;
+}
+
+.travel-map-instruction {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #c9b397;
+}
+
+.travel-detail-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+    .travel-detail-top .travel-button {
+        min-height: 32px;
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+
+#travelDetailNumber {
+    font: 600 10px 'Cinzel', Georgia, serif;
+    letter-spacing: 1px;
+}
+
+.travel-passport {
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    gap: clamp(16px, 3vw, 32px);
+    align-items: center;
+    padding: clamp(12px, 2.5vh, 22px);
+    color: #382518;
+    border: 1px solid #a57e4e;
+    background: radial-gradient(ellipse at 35% 20%, #ead2ad, #c8a476);
+    animation: travelArrival .2s ease-out;
+}
+
+.travel-detail-photo {
+    min-width: 0;
+}
+
+.journal-photo {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    background: #efe0c5;
+    padding: 8px;
+    box-shadow: 2px 4px 8px #51392538;
+}
+
+    .journal-photo img {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        height: clamp(160px, 34vh, 300px);
+        object-fit: contain;
+        margin: auto;
+    }
+
+    .journal-photo figcaption {
+        font: 400 clamp(19px, 2.8vh, 26px)/1.05 'Allura', cursive;
+        text-align: center;
+        padding-top: 6px;
+        max-width: 300px;
+    }
+
+.journal-placeholder {
+    min-height: 150px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background: #b49b79;
+    color: #62442e;
+    padding: 18px;
+}
+
+.travel-passport-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font: 15px/1.45 Georgia, serif;
+}
+
+    .travel-passport-info h3 {
+        font: 700 clamp(22px, 3vh, 32px)/1.15 'Cinzel', Georgia, serif;
+    }
+
+.travel-destination-meta {
+    font-size: 13px;
+    color: #795435;
+}
+
+.travel-passport-info h4 {
+    font: 400 clamp(26px, 4vh, 38px)/1.1 'Allura', cursive;
+    border-top: 1px solid #ad895e;
+    padding-top: 9px;
+    margin-top: 5px;
+}
+
+.travel-passport-stamp {
+    align-self: flex-end;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 14px;
+    border: 3px double #925940;
+    border-radius: 50%;
+    color: #925940;
+    transform: rotate(-9deg);
+}
+
+    .travel-passport-stamp small {
+        font: 600 8px 'Cinzel', Georgia, serif;
+        letter-spacing: .6px;
+    }
+
+    .travel-passport-stamp strong {
+        font: 700 15px 'Cinzel', Georgia, serif;
+    }
+
+.travel-memory-quote {
+    text-align: center;
+    color: #d7b582;
+    font: italic 14px Georgia, serif;
+    margin: 11px 0 0;
+    padding: 8px 0 0;
+    border-top: 1px solid #876441;
+}
+/* Match the compact badge and parchment buttons from Missions 01 and 03. */
+.travel-memory-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.travel-collected {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #263128;
+    border: 1px solid #849c72;
+    color: #d4e4be;
+}
+
+.travel-collected-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.travel-collected span {
+    font: 10px 'Cinzel', Georgia, serif;
+    letter-spacing: 2px;
+}
+
+.travel-collected h3 {
+    font: bold 15px 'Cinzel', Georgia, serif;
+    margin: 3px 0 0;
+}
+
+.travel-memory-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+    .travel-memory-buttons .travel-memory-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        max-width: 100%;
+        min-height: 44px;
+        padding: 10px 16px;
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.2;
+        gap: 6px;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+@keyframes travelArrival {
+    from {
+        opacity: .5;
+        transform: translateY(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (min-width: 701px) and (max-height: 650px) {
+    .travel-panel:has(#travelSuccess:not([hidden])) {
+        padding-block: 14px;
+    }
+
+    .journal-heading {
+        margin-bottom: 8px;
+    }
+
+    .travel-map {
+        height: 43vh;
+    }
+
+    .travel-passport {
+        padding: 10px 16px;
+    }
+
+    .travel-passport-info {
+        gap: 3px;
+        font-size: 14px;
+        line-height: 1.35;
+    }
+
+    .travel-passport-stamp {
+        padding: 3px 10px;
+    }
+
+    .journal-photo img {
+        height: 32vh;
+    }
+
+    .travel-memory-actions {
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 700px) {
+    .travel-panel:has(#travelSuccess:not([hidden])) {
+        margin: 14px auto;
+    }
+
+    .travel-map {
+        height: 280px;
+    }
+
+    .travel-map-pin {
+        flex-direction: column;
+        gap: 3px;
+        transform: translate(-50%, -18px);
+    }
+
+    .travel-pin-label {
+        font-size: 12px;
+        padding: 4px 6px;
+    }
+
+    .travel-pin-number {
+        width: 34px;
+        height: 34px;
+    }
+
+    .travel-map-note {
+        font-size: 10px;
+    }
+
+    .travel-passport {
+        grid-template-columns: 1fr;
+    }
+
+    .journal-photo img {
+        height: auto;
+        max-height: 300px;
+    }
+
+    .travel-memory-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .travel-memory-buttons {
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .travel-passport {
+        animation: none;
+    }
+}
+
+@media(max-width:700px) {
+    .road-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .road-sidebar {
+        gap: 8px;
+    }
+
+    .travel-panel {
+        margin: 15px auto;
+    }
+
+    .travel-reward h3 {
+        font-size: 18px;
+    }
+}

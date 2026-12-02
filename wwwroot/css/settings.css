@@ -1,0 +1,419 @@
+﻿/* ==============================
+   SETTINGS DIALOG
+============================== */
+
+.settings-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(800px, 92vw);
+    max-width: 92vw;
+    max-height: 92dvh;
+    margin: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #e1cdb0;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #957044 #241a12;
+}
+
+    .settings-dialog::backdrop {
+        background: rgba(8, 6, 4, 0.65);
+        backdrop-filter: blur(3px);
+    }
+
+    .settings-dialog[open] {
+        animation: settingsEntrance 0.3s ease-out both;
+    }
+
+/* ==============================
+   MAIN SETTINGS PANEL
+============================== */
+
+.settings-panel {
+    position: relative;
+    padding: 30px 40px 24px;
+    background: repeating-linear-gradient( 115deg, rgba(255, 255, 255, 0.012) 0px, transparent 2px, transparent 5px ), radial-gradient( ellipse at top left, #46301d, #241a12 55%, #18120d );
+    border: 3px solid #88633e;
+    outline: 1px solid #c2a079;
+    outline-offset: -9px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), inset 0 0 45px rgba(0, 0, 0, 0.35);
+}
+
+/* ==============================
+   PARCHMENT HEADER
+============================== */
+
+.settings-header {
+    width: 70%;
+    margin: 0 auto 20px;
+    padding: 14px 20px;
+    text-align: center;
+    background: radial-gradient( ellipse at center, #e5c9a0, #b68d5d );
+    color: #281b10;
+    clip-path: polygon( 2% 2%, 18% 0%, 34% 3%, 51% 0%, 70% 2%, 90% 0%, 98% 4%, 100% 25%, 98% 50%, 100% 78%, 97% 98%, 79% 96%, 58% 100%, 37% 97%, 17% 100%, 1% 96%, 3% 75%, 0% 51%, 2% 25% );
+}
+
+    .settings-header h2 {
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: clamp(26px, 3vw, 42px);
+        font-weight: 700;
+    }
+
+    .settings-header p {
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 12px;
+        letter-spacing: 4px;
+        margin-top: 4px;
+    }
+
+/* ==============================
+   SETTINGS CONTENT
+============================== */
+
+.settings-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.setting-row {
+    display: grid;
+    grid-template-columns: minmax(130px, 1fr) minmax(100px, 1.4fr) 50px;
+    align-items: center;
+    gap: 20px;
+    padding: 17px 5px;
+    border-bottom: 1px solid rgba(169, 130, 82, 0.28);
+}
+
+    .setting-row > label,
+    .setting-row > span {
+        font-family: Georgia, serif;
+        font-size: 20px;
+        color: #e1cdb0;
+    }
+
+    .setting-row output {
+        font-family: Georgia, serif;
+        font-size: 16px;
+        text-align: right;
+        color: #d9b887;
+    }
+
+    /* ==============================
+   VOLUME AND BRIGHTNESS SLIDERS
+============================== */
+
+    .setting-row input[type="range"] {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 100%;
+        height: 9px;
+        border: 1px solid #957348;
+        border-radius: 10px;
+        background: #100c09;
+        cursor: pointer;
+    }
+
+        .setting-row input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 23px;
+            height: 23px;
+            border: 2px solid #ddbd90;
+            border-radius: 50%;
+            background: linear-gradient( 135deg, #e7c99f, #9e7544 );
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+            cursor: grab;
+        }
+
+        .setting-row input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ddbd90;
+            border-radius: 50%;
+            background: #cba674;
+            cursor: grab;
+        }
+
+/* ==============================
+   TOGGLE SWITCHES
+============================== */
+
+.game-switch {
+    position: relative;
+    display: inline-block;
+    width: 58px;
+    height: 30px;
+    justify-self: end;
+    cursor: pointer;
+}
+
+    .game-switch input {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+.switch-track {
+    position: absolute;
+    inset: 0;
+    border: 1px solid #9d794d;
+    border-radius: 30px;
+    background: #19120d;
+    pointer-events: none;
+    transition: background 0.2s ease;
+}
+
+    .switch-track::before {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: linear-gradient( 135deg, #e4c69b, #ac8050 );
+        box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+        transition: transform 0.2s ease;
+    }
+
+.game-switch input:checked + .switch-track {
+    background: #886035;
+}
+
+    .game-switch input:checked + .switch-track::before {
+        transform: translateX(28px);
+    }
+
+.game-switch input:focus-visible + .switch-track {
+    outline: 2px solid #e4c69b;
+    outline-offset: 4px;
+}
+
+.game-switch input:disabled + .switch-track {
+    opacity: 0.4;
+}
+
+/* ==============================
+   TEXT SPEED OPTIONS
+============================== */
+
+.speed-row {
+    grid-template-columns: 1fr 1.8fr;
+}
+
+.speed-options {
+    display: flex;
+    gap: 9px;
+}
+
+.speed-button {
+    flex: 1;
+    padding: 10px 8px;
+    border: 1px solid #967149;
+    border-radius: 3px;
+    background: #241a12;
+    color: #d7b78a;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+    .speed-button:hover {
+        background: #513922;
+    }
+
+    .speed-button.active {
+        background: linear-gradient( 135deg, #e2c197, #b58b5c );
+        color: #2d1e12;
+    }
+
+/* ==============================
+   SETTINGS FOOTER
+============================== */
+
+.settings-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.save-settings {
+    width: 65%;
+    max-width: 350px;
+    min-height: 52px;
+    font-size: 21px;
+}
+
+.reset-settings {
+    padding: 10px 25px;
+    border: 1px solid #98744c;
+    background: transparent;
+    color: #d2af7e;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+    .reset-settings:hover {
+        background: #49321e;
+    }
+
+.settings-footer p {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    color: #d7b78a;
+    text-align: center;
+}
+
+    .settings-footer p:empty {
+        display: none;
+    }
+
+/* ==============================
+   OPENING ANIMATION
+============================== */
+
+@keyframes settingsEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==============================
+   RESPONSIVE SETTINGS
+============================== */
+
+@media (max-width: 600px) {
+
+    .settings-panel {
+        padding: 55px 18px 20px;
+    }
+
+    .settings-header {
+        width: 95%;
+    }
+
+    .setting-row {
+        grid-template-columns: 1fr 50px;
+        gap: 10px;
+        padding: 12px 0;
+    }
+
+        .setting-row > label,
+        .setting-row > span {
+            font-size: 16px;
+        }
+
+        .setting-row input[type="range"] {
+            grid-row: 2;
+            grid-column: 1;
+        }
+
+        .setting-row output {
+            grid-row: 2;
+            grid-column: 2;
+        }
+
+    .toggle-row {
+        grid-template-columns: 1fr 58px 35px;
+    }
+
+        .toggle-row output {
+            grid-row: 1;
+            grid-column: 3;
+        }
+
+    .speed-row {
+        grid-template-columns: 1fr;
+    }
+
+    .speed-button {
+        font-size: 14px;
+    }
+
+    .save-settings {
+        width: 90%;
+        font-size: 17px;
+    }
+}
+
+@media (max-height: 750px) and (min-width: 601px) {
+
+    .settings-panel {
+        padding: 20px 30px;
+    }
+
+    .setting-row {
+        padding: 11px 5px;
+    }
+
+    .settings-header {
+        margin-bottom: 10px;
+    }
+
+    .settings-footer {
+        margin-top: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .settings-dialog[open] {
+        animation: none;
+    }
+
+    .switch-track,
+    .switch-track::before,
+    .speed-button {
+        transition: none;
+    }
+}
+
+/* Final polish: separate destructive action from preference reset. */
+.settings-footer .reset-game-progress {
+    color: #e5b29c;
+    border-color: #a2705a;
+    letter-spacing: 1px;
+}
+
+.settings-footer .reset-game-note {
+    margin: -4px 0 0;
+    max-width: 32ch;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Compact desktop settings; short and mobile viewports retain scrolling. */
+@media (min-width: 601px) {
+    .settings-panel {
+        padding-top: 24px;
+        padding-bottom: 22px;
+    }
+
+    .setting-row {
+        padding-block: 12px;
+    }
+
+    .settings-footer {
+        gap: 9px;
+        margin-top: 18px;
+    }
+
+        .settings-footer .reset-game-note {
+            max-width: 58ch;
+        }
+}

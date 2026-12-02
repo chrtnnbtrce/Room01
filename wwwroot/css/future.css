@@ -1,0 +1,885 @@
+﻿/* Mission 07 — vintage terminal and interactive vision board */
+.fut-scene {
+    color: #e3c9a4;
+    background: linear-gradient(#100b07ba,#100b07e0),url('../images/explore-room-bg.png') center/cover fixed;
+    font-family: Georgia,serif;
+    color-scheme: dark
+}
+
+.fut-panel {
+    width: min(1100px,94%);
+    margin: 26px auto;
+    padding: 32px;
+    background: repeating-linear-gradient(115deg,#ffffff02 0 1px,transparent 1px 5px),radial-gradient(ellipse at top left,#49331f,#251a12 65%,#19120c);
+    border: 3px solid #8b6844;
+    outline: 1px solid #b89368;
+    outline-offset: -9px;
+    box-shadow: 0 20px 50px #0008
+}
+
+.fut-banner {
+    margin: 0 auto 24px;
+    width: min(720px,100%);
+    padding: 17px;
+    text-align: center;
+    background: linear-gradient(110deg,#bd9668,#e4c69a,#bb9367);
+    color: #302014;
+    clip-path: polygon(2% 3%,98% 0,97% 25%,100% 50%,97% 75%,98% 98%,2% 100%,3% 75%,0 50%,3% 25%)
+}
+
+    .fut-banner h1 {
+        font: 700 clamp(24px,4vw,42px) 'Cinzel',Georgia,serif;
+        margin: 0
+    }
+
+    .fut-banner p {
+        font: 600 11px 'Cinzel',Georgia,serif;
+        letter-spacing: 3px;
+        margin: 6px 0 0
+    }
+
+.fut-instructions {
+    max-width: 780px;
+    margin: 14px auto 20px;
+    text-align: center;
+    line-height: 1.65;
+    color: #d8c1a0
+}
+
+.fut-stats {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+    font-size: 14px
+}
+
+    .fut-stats progress {
+        flex: 1;
+        min-width: 90px;
+        max-width: 350px;
+        accent-color: #bd9a69;
+        height: 12px
+    }
+
+.fut-console {
+    display: grid;
+    grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
+    gap: 18px;
+    padding: 15px;
+    border: 3px solid #98744b;
+    background: linear-gradient(130deg,#62472f,#38271b);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px #0006
+}
+
+.fut-terminal {
+    min-width: 0;
+    background: #151e18;
+    border: 4px solid #29251c;
+    border-radius: 5px;
+    padding: 22px;
+    color: #c2d4a9;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-family: Consolas,'Courier New',monospace
+}
+
+.fut-terminal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid #45513f;
+    padding-bottom: 12px;
+    font-size: 12px;
+    letter-spacing: 1px
+}
+
+.fut-led {
+    width: 8px;
+    height: 8px;
+    background: #a3ba8e;
+    border-radius: 50%;
+    flex: none
+}
+
+.fut-terminal-line, .fut-terminal small {
+    font-size: 12px;
+    color: #a3ba8e
+}
+
+.fut-terminal h2 {
+    font: 600 23px Georgia,serif;
+    line-height: 1.25
+}
+
+.fut-binary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(86px,1fr));
+    gap: 8px;
+    padding: 14px;
+    background: #0d140f;
+    border: 1px solid #43543d
+}
+
+    .fut-binary code {
+        font: 600 14px Consolas,'Courier New',monospace;
+        padding: 7px 2px;
+        text-align: center;
+        background: #1c2a20;
+        border: 1px solid #3d503a;
+        letter-spacing: .4px
+    }
+
+.fut-clue {
+    line-height: 1.6;
+    font-size: 13px;
+    color: #a3ba8e
+}
+
+#futForm {
+    display: grid;
+    gap: 9px
+}
+
+    #futForm label {
+        font-size: 11px;
+        letter-spacing: 1px
+    }
+
+#futAnswer {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #687d59;
+    background: #101811;
+    color: #e3efd5;
+    padding: 13px;
+    font: 600 17px Consolas,'Courier New',monospace;
+    text-transform: uppercase;
+    border-radius: 2px
+}
+
+    #futAnswer::placeholder {
+        font-size: 12px;
+        color: #8da180
+    }
+
+.fut-decrypt {
+    background: #b1c39a;
+    color: #1c2919;
+    border: 1px solid #82966c;
+    min-height: 44px;
+    padding: 11px 14px;
+    cursor: pointer;
+    font: 700 13px 'Cinzel',Georgia,serif
+}
+
+    .fut-decrypt:hover:not(:disabled) {
+        background: #d2dfb8
+    }
+
+    .fut-decrypt:disabled {
+        opacity: .45;
+        cursor: default
+    }
+
+#futStatus {
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: 40px
+}
+
+    #futStatus.wrong {
+        color: #f1b69e
+    }
+
+    #futStatus.correct {
+        color: #c4e1a9
+    }
+
+.fut-guide {
+    min-width: 0;
+    background: radial-gradient(ellipse at top left,#ecd5ad,#cfac7c);
+    color: #382518;
+    padding: 18px;
+    color-scheme: light
+}
+
+    .fut-guide h2 {
+        font: 600 17px 'Cinzel',Georgia,serif;
+        margin-bottom: 9px
+    }
+
+    .fut-guide p {
+        font-size: 13px;
+        line-height: 1.5;
+        margin-bottom: 12px
+    }
+
+.fut-alphabet {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 6px
+}
+
+.fut-letter-key {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    border: 1px solid #a8875e;
+    background: #f0dcb8;
+    color: #382518;
+    cursor: pointer;
+    padding: 6px 2px;
+    min-width: 0;
+    min-height: 43px
+}
+
+    .fut-letter-key strong {
+        font: 700 15px Georgia,serif
+    }
+
+    .fut-letter-key span {
+        font: 11px Consolas,'Courier New',monospace
+    }
+
+    .fut-letter-key:hover {
+        background: #fff0d1;
+        border-color: #795435
+    }
+
+.fut-rounds {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 10px;
+    margin: 18px 0
+}
+
+.fut-round-tile {
+    border: 1px solid #765638;
+    background: #21180f;
+    padding: 13px 5px;
+    text-align: center;
+    display: grid;
+    gap: 5px;
+    color: #c7ad8b
+}
+
+    .fut-round-tile strong {
+        font: 700 16px 'Cinzel',Georgia,serif
+    }
+
+    .fut-round-tile span {
+        font-size: 12px
+    }
+
+    .fut-round-tile.active {
+        border-color: #d0ad77
+    }
+
+    .fut-round-tile.done {
+        background: #293a2e;
+        color: #d4e4be;
+        border-color: #849c72
+    }
+
+.fut-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 18px 0
+}
+
+.fut-button {
+    font: 600 13px 'Cinzel',Georgia,serif;
+    color: #e2c39a;
+    background: #302116;
+    border: 1px solid #98744b;
+    padding: 12px 18px;
+    min-height: 48px;
+    cursor: pointer
+}
+
+    .fut-button:hover:not(:disabled) {
+        background: #674a31
+    }
+
+    .fut-button:disabled {
+        opacity: .45;
+        cursor: default
+    }
+
+.fut-scene button:focus-visible, .fut-scene a:focus-visible, .fut-scene input:focus-visible, .fut-scene summary:focus-visible {
+    outline: 2px solid #c8a36f;
+    outline-offset: 3px
+}
+
+.fut-reward {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    border: 1px solid #765638;
+    background: #1a130f;
+    padding: 20px;
+    margin: 24px 0
+}
+
+    .fut-reward > span {
+        font-size: 30px
+    }
+
+    .fut-reward svg {
+        flex: none
+    }
+
+    .fut-reward h3 {
+        font: 700 22px 'Cinzel',Georgia,serif;
+        margin: 4px 0
+    }
+
+    .fut-reward small {
+        font: 600 11px 'Cinzel',Georgia,serif;
+        letter-spacing: 2px
+    }
+
+    .fut-reward p {
+        font-size: 14px;
+        line-height: 1.5
+    }
+
+@media(max-width:800px) {
+    .fut-panel {
+        padding: 22px 15px;
+        width: 96%;
+        margin: 12px auto
+    }
+
+    .fut-hud {
+        padding: 12px;
+        font-size: 10px
+    }
+
+    .fut-console {
+        grid-template-columns: 1fr;
+        padding: 10px;
+        gap: 12px
+    }
+
+    .fut-terminal {
+        padding: 16px
+    }
+
+    .fut-alphabet {
+        grid-template-columns: repeat(4,minmax(0,1fr))
+    }
+
+
+
+    .fut-reward h3 {
+        font-size: 18px
+    }
+}
+
+@media(max-width:420px) {
+    .fut-alphabet {
+        grid-template-columns: repeat(3,minmax(0,1fr))
+    }
+
+    .fut-guide {
+        padding: 12px
+    }
+
+    .fut-letter-key span {
+        font-size: 10px
+    }
+
+
+    .fut-reward {
+        gap: 10px;
+        padding: 14px
+    }
+
+        .fut-reward svg {
+            width: 48px
+        }
+
+    .fut-rounds {
+        gap: 5px
+    }
+
+    .fut-round-tile span {
+        font-size: 10px
+    }
+}
+
+/* ==============================
+   MANUAL VISION BOARD PHOTO ADJUSTMENTS
+============================== */
+
+/* 01 - Dream Career */
+.fut-card:nth-child(1) .fut-art img {
+    object-fit: cover;
+    object-position: center 75%;
+}
+
+/* 02 - Explore the World */
+.fut-card:nth-child(2) .fut-art img {
+    object-fit: cover;
+    object-position: center 50%;
+}
+
+/* 03 - Japan */
+.fut-card:nth-child(3) .fut-art img {
+    object-fit: cover;
+    object-position: center 75%;
+}
+
+/* 04 - Canada */
+.fut-card:nth-child(4) .fut-art img {
+    object-fit: cover;
+    object-position: center 75%;
+}
+
+/* 05 - Family */
+.fut-card:nth-child(5) .fut-art img {
+    object-fit: cover;
+    object-position: center 70%;
+}
+
+/* 06 - Future Me */
+.fut-card:nth-child(6) .fut-art img {
+    object-fit: cover;
+    object-position: center 70%;
+}
+/* Recovered memory — The Museum of My Future */
+.fut-scene:has(#futSuccess:not([hidden])) {
+    display: flex;
+    flex-direction: column;
+}
+
+    .fut-scene:has(#futSuccess:not([hidden])) > .fut-hud {
+        flex: none;
+    }
+
+.fut-panel:has(#futSuccess:not([hidden])) {
+    width: min(1080px,94%);
+    flex: none;
+    margin: auto;
+    padding: clamp(14px,2.6vh,26px) clamp(18px,3vw,32px);
+}
+
+    .fut-panel:has(#futSuccess:not([hidden])) > .fut-banner {
+        display: none;
+    }
+
+.fut-success-heading {
+    text-align: center;
+    margin: 0 0 12px;
+}
+
+    .fut-success-heading p {
+        font: 600 11px 'Cinzel',Georgia,serif;
+        letter-spacing: 3px;
+        color: #a9bf91;
+    }
+
+    .fut-success-heading h2 {
+        font: 400 clamp(35px,5.6vh,58px)/1.12 'Allura',cursive;
+        margin: 4px 0;
+    }
+
+        .fut-success-heading h2:focus {
+            outline: none;
+        }
+
+    .fut-success-heading span {
+        font: italic 14px Georgia,serif;
+        color: #cbb18e;
+    }
+
+.fut-museum-wall {
+    padding: 7px 20px 8px;
+    border: 3px solid #876441;
+    background: repeating-linear-gradient(90deg,#ffffff03 0 1px,transparent 1px 70px),radial-gradient(ellipse at 50% 10%,#584437,#34271f 80%);
+    box-shadow: inset 0 0 0 3px #241a13;
+}
+
+.fut-cards {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 6px 24px;
+}
+
+.fut-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: #e3c9a4;
+    font-family: Georgia,serif;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.fut-picture-light {
+    display: block;
+    width: 34%;
+    height: 5px;
+    border: 1px solid #c8a879;
+    background: linear-gradient(#d9bb86,#8f6b40);
+    border-radius: 2px;
+    margin: 0 0 3px;
+}
+
+.fut-gold-frame {
+    width: 100%;
+    max-width: 210px;
+    padding: 6px;
+    border: 2px solid #d4b37b;
+    outline: 1px solid #755231;
+    background: linear-gradient(135deg,#b39561,#765336 35%,#c3a16a 72%,#977045);
+    box-shadow: 3px 4px 0 #211810, inset 0 0 0 2px #927047;
+    transition: border-color .15s,transform .15s;
+}
+
+.fut-card:hover .fut-gold-frame, .fut-card:focus-visible .fut-gold-frame {
+    border-color: #f1d7a8;
+    transform: translateY(-2px);
+}
+
+.fut-art, .fut-exhibit-photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #352a21;
+    color: #c7a67a;
+    border: 3px solid #dfc9a4;
+}
+
+.fut-art {
+    height: clamp(68px,12vh,140px);
+    width: 100%;
+}
+
+    .fut-art img, .fut-exhibit-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        min-width: 0;
+        object-fit: contain;
+    }
+
+    .fut-art img {
+        object-fit: cover;
+        object-position: center;
+    }
+
+.fut-icon {
+    width: 44%;
+    max-width: 88px;
+}
+
+    .fut-icon svg {
+        width: 100%;
+        display: block;
+    }
+
+.fut-card strong {
+    font: 600 12px 'Cinzel',Georgia,serif;
+    text-align: center;
+    background: #b59a71;
+    color: #392719;
+    padding: 3px 10px;
+    border: 1px solid #d1b889;
+}
+
+.fut-card small {
+    font: 9px 'Cinzel',Georgia,serif;
+    letter-spacing: 1px;
+    color: #bfa783;
+}
+
+.fut-memory-caption, .fut-memory-quote {
+    text-align: center;
+    color: #cbb18e;
+    font: italic 13px/1.4 Georgia,serif;
+    margin-top: 6px;
+}
+
+.fut-exhibit-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+    .fut-exhibit-top .fut-button {
+        min-height: 32px;
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+
+#futExhibitNumber {
+    font: 600 10px 'Cinzel',Georgia,serif;
+    letter-spacing: 1px;
+}
+
+.fut-exhibit-paper {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: clamp(16px,3vw,32px);
+    align-items: center;
+    padding: clamp(14px,2.8vh,24px);
+    border: 1px solid #aa8456;
+    background: radial-gradient(ellipse at 25% 15%,#ead4b1,#c8a476);
+    color: #382518;
+    animation: futReveal .2s ease-out;
+}
+
+.fut-exhibit-frame {
+    margin: 0;
+    min-width: 0;
+    padding: 8px;
+    background: #f0dfbf;
+    border: 5px double #8b6844;
+}
+
+.fut-exhibit-photo {
+    height: clamp(145px,31vh,300px);
+    border: 1px solid #b29975;
+}
+
+.fut-exhibit-frame figcaption {
+    text-align: center;
+    font: italic 13px Georgia,serif;
+    color: #795639;
+    padding: 8px 0 2px;
+}
+
+.fut-exhibit-info {
+    min-width: 0;
+}
+
+.fut-kicker {
+    font: 600 11px 'Cinzel',Georgia,serif;
+    letter-spacing: 2px;
+    color: #795435;
+}
+
+.fut-exhibit-info h3 {
+    font: 700 clamp(18px,2.6vw,28px)/1.2 'Cinzel',Georgia,serif;
+    margin: 9px 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ad895e;
+}
+
+.fut-exhibit-info h4 {
+    font: 400 clamp(28px,4.5vh,44px)/1.1 'Allura',cursive;
+    margin: 0 0 8px;
+}
+
+.fut-exhibit-info p {
+    font: 16px/1.55 Georgia,serif;
+    margin: 0;
+}
+
+.fut-exhibit-info .fut-exhibit-caption {
+    font: italic 14px/1.4 Georgia,serif;
+    color: #795639;
+    margin-top: 13px;
+}
+
+.fut-memory-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #876441;
+}
+
+.fut-collected {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #263128;
+    border: 1px solid #849c72;
+    color: #d4e4be;
+}
+
+.fut-collected-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.fut-collected span {
+    font: 10px 'Cinzel',Georgia,serif;
+    letter-spacing: 2px;
+}
+
+.fut-collected h3 {
+    font: bold 15px 'Cinzel',Georgia,serif;
+    margin: 3px 0 0;
+}
+
+.fut-memory-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+    .fut-memory-buttons .fut-memory-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        max-width: 100%;
+        min-height: 44px;
+        padding: 10px 16px;
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.2;
+        gap: 6px;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+@keyframes futReveal {
+    from {
+        opacity: .6;
+        transform: translateY(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media(min-width:701px) and (max-height:650px) {
+    .fut-panel:has(#futSuccess:not([hidden])) {
+        padding-block: 11px;
+    }
+
+    .fut-success-heading {
+        margin-bottom: 8px;
+    }
+
+        .fut-success-heading h2 {
+            font-size: 35px;
+        }
+
+    .fut-museum-wall {
+        padding: 7px 14px;
+    }
+
+    .fut-cards {
+        gap: 5px 16px;
+    }
+
+    .fut-card {
+        gap: 3px;
+        padding: 2px;
+    }
+
+    .fut-art {
+        height: 10vh;
+    }
+
+    .fut-card small {
+        display: none;
+    }
+
+    .fut-museum-wall {
+        padding-block: 5px;
+    }
+
+    .fut-exhibit-paper {
+        padding: 10px 14px;
+    }
+
+    .fut-exhibit-info p {
+        font-size: 14px;
+    }
+
+    .fut-exhibit-info h3 {
+        margin: 5px 0 8px;
+    }
+
+    .fut-memory-actions {
+        margin-top: 8px;
+        padding-top: 7px;
+    }
+}
+
+@media(max-width:700px) {
+    .fut-panel:has(#futSuccess:not([hidden])) {
+        margin: 14px auto;
+        padding: 18px 13px;
+    }
+
+    .fut-museum-wall {
+        padding: 8px;
+    }
+
+    .fut-cards {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px 8px;
+    }
+
+    .fut-art {
+        height: 110px;
+    }
+
+    .fut-card strong {
+        font-size: 10px;
+        padding: 3px 5px;
+    }
+
+    .fut-exhibit-paper {
+        grid-template-columns: 1fr;
+    }
+
+    .fut-exhibit-photo {
+        height: 220px;
+    }
+
+    .fut-memory-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .fut-memory-buttons {
+        justify-content: center;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .fut-exhibit-paper {
+        animation: none;
+    }
+
+    .fut-gold-frame {
+        transition: none;
+    }
+}

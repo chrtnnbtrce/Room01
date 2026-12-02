@@ -1,0 +1,186 @@
+﻿/* ROOM 01 — scoped exit confirmation; no changes to existing HUDs. */
+.room01-exit-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(560px, calc(100% - 28px));
+    max-height: calc(100vh - 28px);
+    max-height: calc(100dvh - 28px);
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    color: #e5cba8;
+    border: 1px solid #b18b59;
+    border-radius: 3px;
+    background: repeating-linear-gradient(115deg,#fff1 0,transparent 1px,transparent 6px),linear-gradient(145deg,#3d2b1c,#21170f 75%);
+    box-shadow: 0 20px 90px #000c,inset 0 0 0 5px #21170f;
+    scrollbar-width: thin;
+    scrollbar-color: #99754d #24190f;
+}
+
+    .room01-exit-dialog::backdrop {
+        background: #0c0907cb;
+        backdrop-filter: blur(5px);
+    }
+
+    .room01-exit-dialog[open] {
+        animation: room01-exit-appear .22s ease-out both;
+    }
+
+@keyframes room01-exit-appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(.98)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+.room01-exit-panel {
+    position: relative;
+    padding: 29px clamp(17px,5vw,38px) 30px;
+    text-align: center;
+    font: 15px/1.55 Georgia,serif;
+}
+
+.room01-exit-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #91704b;
+    color: #e3c9a5;
+    background: #2a1e14;
+    font: 25px/1 Georgia,serif;
+    cursor: pointer;
+}
+
+.room01-exit-kicker {
+    color: #c7a779;
+    font: 600 11px/1.5 'Cinzel',Georgia,serif;
+    letter-spacing: 1.8px;
+    margin: 0 26px 9px;
+}
+
+.room01-exit-symbol {
+    display: block;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 5px;
+    color: #d7b582;
+}
+
+.room01-exit-panel h2 {
+    margin: 0;
+    color: #efd4ac;
+    font: 400 clamp(34px,6vw,48px)/1.1 'Allura',Georgia,serif;
+}
+
+.room01-exit-ornament {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 80%;
+    margin: 16px auto;
+}
+
+    .room01-exit-ornament::before, .room01-exit-ornament::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #92704a;
+    }
+
+    .room01-exit-ornament span {
+        width: 7px;
+        height: 7px;
+        transform: rotate(45deg);
+        background: #c3a06e;
+    }
+
+.room01-exit-save {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    text-align: left;
+    background: #29352a;
+    border: 1px solid #7c906b;
+    padding: 13px;
+    margin: 18px 0 13px;
+    color: #d0dfbf;
+}
+
+    .room01-exit-save svg {
+        flex: none;
+        width: 26px;
+        height: 26px;
+    }
+
+    .room01-exit-save strong {
+        font: 600 13px/1.5 'Cinzel',Georgia,serif;
+    }
+
+    .room01-exit-save p {
+        margin: 5px 0 0;
+        font-size: 14px;
+    }
+
+.room01-exit-warning {
+    color: #d5ba97;
+    font-style: italic;
+    font-size: 14px;
+}
+
+.room01-exit-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 23px;
+}
+
+.room01-exit-button {
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid #b28b59;
+    cursor: pointer;
+    font: 700 13px/1.4 'Cinzel',Georgia,serif;
+}
+
+.room01-exit-stay {
+    background: linear-gradient(#ead0a5,#c5a06e);
+    color: #2b1c10;
+}
+
+.room01-exit-leave {
+    background: #312217;
+    color: #e5cba8;
+}
+
+.room01-exit-button:hover, .room01-exit-close:hover {
+    filter: brightness(1.15);
+}
+
+.room01-exit-dialog button:focus-visible {
+    outline: 2px solid #f0d6ab;
+    outline-offset: 3px;
+}
+
+@media(max-width:420px) {
+    .room01-exit-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .room01-exit-panel {
+        padding-top: 36px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .room01-exit-dialog[open] {
+        animation: none;
+    }
+}

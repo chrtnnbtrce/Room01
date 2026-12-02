@@ -1,0 +1,52 @@
+﻿@page
+@model Room01.Pages.ComputerBootModel
+@{
+    Layout = "_GameLayout";
+    ViewData["Title"] = "ROOM 01 - Awakening the System";
+    ViewData["GameFontSet"] = "compact";
+    ViewData["GameChallenge"] = "boot";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/computer-boot.css" asp-append-version="true" />
+}
+
+<main class="boot-scene">
+    <header class="boot-hud"><a asp-page="/ComputerAssembly">&#8592; Back to workbench</a><span>FINAL CHALLENGE / 02</span></header>
+    <section class="boot-panel">
+        <header class="boot-heading"><small>SEVEN MEMORIES. ONE SYSTEM.</small><h1>Awakening the System</h1><p>Everything you've recovered has led you here.</p></header>
+        <section id="bootLocked" class="boot-locked" hidden><h2>System not ready</h2><p>Recover all seven components and secure every part before starting the computer.</p><a class="boot-button primary" asp-page="/ComputerAssembly">Return to workbench</a></section>
+        <section id="bootWork" hidden>
+            <div class="boot-monitor">
+                <div class="boot-screen" id="bootScreen">
+                    <div class="boot-terminal-header"><span>ROOM01 BIOS / V1.0</span><span id="bootPhase">STANDBY</span></div>
+                    <div id="bootDiagnostics">
+                        <p class="boot-prompt">&gt; Initializing personal recovery system<span class="boot-cursor">_</span></p>
+                        <ol id="bootLog" class="boot-log" aria-label="Hardware diagnostics"></ol>
+                        <div id="bootMemory" hidden><p>&gt; Recovering personal memories...</p><p id="bootMemoryName"></p></div>
+                        <progress id="bootProgress" max="14" value="0" aria-label="Startup progress"></progress>
+                        <p id="bootStatus" class="boot-status" role="status">Awaiting power...</p>
+                    </div>
+                    <section id="bootSuccess" class="boot-success" hidden aria-labelledby="bootSuccessTitle">
+                        <small>ALL SEVEN MEMORIES RECOVERED</small>
+                        <h2 id="bootSuccessTitle" tabindex="-1">SYSTEM ONLINE</h2>
+                        <p>Every memory is a piece of my story. Together, they have brought you to the final door.</p>
+                        <div class="boot-code"><span>DOOR ACCESS CODE</span><strong id="bootCode">BSIT</strong></div>
+                        <p>Remember this code. Return to the bedroom and use it at the bedroom door.</p>
+                    </section>
+                </div>
+                <div class="boot-bezel"><span>ROOM 01 / PERSONAL COMPUTER</span><span class="boot-led" id="bootLed" aria-hidden="true"></span></div>
+            </div>
+            <div class="boot-actions">
+                <button type="button" id="bootSkip" class="boot-button">Skip startup animation</button>
+                <button type="button" id="bootReplay" class="boot-button" hidden>Replay startup</button>
+                <a asp-page="/ExploreRoom" id="bootReturn" class="boot-button primary" hidden>Return to room &#9654;</a>
+            </div>
+            <p class="boot-note">Your recovered memories and installed components remain saved.</p>
+        </section>
+    </section>
+</main>
+
+@section Scripts {
+    <script src="~/js/computer-boot.js" asp-append-version="true"></script>
+}

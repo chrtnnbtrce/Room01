@@ -1,0 +1,107 @@
+﻿/* ROOM 01 - shared optional mission guidance */
+.r01-hints {
+    margin: 14px 0 18px;
+    padding: 10px 13px;
+    border: 1px solid #866744;
+    background: #2b2118;
+    color: #e3cba7;
+    font: 15px/1.55 Georgia, serif;
+    text-align: left;
+    min-width: 0;
+}
+
+    .r01-hints [hidden] {
+        display: none !important;
+    }
+
+.r01-hints-bar, .r01-hints-footer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+}
+
+.r01-hints-bar {
+    justify-content: space-between;
+}
+
+.r01-hints-toggle, .r01-hints-next {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    min-height: 38px;
+    border: 1px solid #b18e5e;
+    border-radius: 2px;
+    background: #43301f;
+    color: #efd3a7;
+    font: 600 12px/1.4 'Cinzel', Georgia, serif;
+    cursor: pointer;
+}
+
+    .r01-hints-toggle:hover, .r01-hints-next:hover {
+        background: #5a4028;
+    }
+
+    .r01-hints-toggle:focus-visible, .r01-hints-next:focus-visible {
+        outline: 2px solid #f2d7a5;
+        outline-offset: 3px;
+    }
+
+.r01-hints-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border: 1px solid #d0ae7c;
+    border-radius: 50%;
+    font: bold 14px Georgia, serif;
+}
+
+.r01-hints-count, .r01-hints-note {
+    font-size: 12px;
+    color: #cbb08c;
+}
+
+.r01-hints-panel {
+    border-top: 1px solid #765638;
+    margin-top: 10px;
+    padding-top: 12px;
+}
+
+.r01-hints-heading {
+    color: #f0d2a2;
+    font: 600 13px/1.5 'Cinzel', Georgia, serif;
+}
+
+.r01-hints-list {
+    list-style: decimal;
+    margin: 10px 0 14px;
+    padding-left: 25px;
+}
+
+    .r01-hints-list li {
+        margin: 6px 0;
+        padding-left: 3px;
+        color: #e3cba7;
+    }
+
+        .r01-hints-list li::marker {
+            color: #d6b17d;
+            font-weight: bold;
+        }
+
+.r01-hints-footer {
+    align-items: center;
+}
+
+@media (max-width: 480px) {
+    .r01-hints {
+        padding: 9px;
+        font-size: 14px;
+    }
+
+    .r01-hints-count {
+        font-size: 11px;
+    }
+}

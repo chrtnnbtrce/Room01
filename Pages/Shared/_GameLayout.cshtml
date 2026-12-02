@@ -1,0 +1,60 @@
+﻿@{
+    var fontSet = ViewData["GameFontSet"] as string ?? "standard";
+    var challenge = ViewData["GameChallenge"] as string;
+    var isMission = ViewData["GameMission"] is true;
+    var bodyClass = ViewData["GameBodyClass"] as string;
+    var fontUrl = fontSet switch
+    {
+        "full" => "https://fonts.googleapis.com/css2?family=Allura&family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@700;900&display=swap",
+        "compact" => "https://fonts.googleapis.com/css2?family=Allura&family=Cinzel:wght@400;600;700&display=swap",
+        _ => "https://fonts.googleapis.com/css2?family=Allura&family=Cinzel:wght@400;500;600;700&display=swap"
+    };
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    @if (ViewData["GamePreconnect"] is true)
+    {
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    }
+    <link href="@fontUrl" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/main-menu.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/game-common.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+    @if (challenge != null)
+    {
+        <style>
+                html.room01-access-denied body {
+                    visibility: hidden !important;
+            }</style>
+            <script src="~/js/game-state.js" asp-append-version="true"></script>
+            <script src="~/js/progression-guard.js" asp-append-version="true" data-challenge="@challenge" data-room-url="@(Url.Page("/ExploreRoom"))"></script>
+        }
+        @if (isMission)
+        {
+            <link rel="stylesheet" href="~/css/mission-reward.css" asp-append-version="true" />
+            <link rel="stylesheet" href="~/css/mission-hints.css" asp-append-version="true" />
+        }
+        <partial name="_GameExperience" />
+        <script src="~/js/game-utils.js" asp-append-version="true"></script>
+    </head>
+    <body class="@bodyClass">
+        @RenderBody()
+        @await RenderSectionAsync("BeforeAudio", required: false)
+        <script src="~/js/game-audio.js" asp-append-version="true"></script>
+        @await RenderSectionAsync("DataScripts", required: false)
+        @if (isMission)
+        {
+            <script src="~/js/mission-reward.js" asp-append-version="true"></script>
+        }
+        @await RenderSectionAsync("Scripts", required: false)
+        @if (isMission)
+        {
+            <script src="~/js/mission-hints.js" asp-append-version="true"></script>
+        }
+    </body>
+</html>

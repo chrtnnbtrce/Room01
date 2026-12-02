@@ -1,0 +1,337 @@
+﻿@page
+@model Room01.Pages.ExploreRoomModel
+
+@{
+    Layout = "_GameLayout";
+    ViewData["GameFontSet"] = "full";
+    ViewData["GamePreconnect"] = true;
+    ViewData["Title"] = "ROOM 01 - Explore the Room";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/explore-room.css" asp-append-version="true" />
+}
+
+<main class="explore-scene">
+
+    <!-- ========================
+         TOP GAME HUD
+    ========================= -->
+
+    <header class="room-hud">
+
+        <div class="room-brand">
+
+            <h1>ROOM <span>01</span></h1>
+
+            <p>Behind My Story</p>
+
+        </div>
+
+        <div class="room-objective">
+
+            <span class="objective-label">
+                CURRENT OBJECTIVE
+            </span>
+
+            <p id="currentObjective">
+                Mission 01 — About Me
+            </p>
+
+        </div>
+
+        <div class="hud-actions">
+
+            <div class="component-counter">
+
+                <span id="componentCount">0</span> / 7
+
+                <small>COMPONENTS</small>
+
+            </div>
+
+            <button type="button"
+                    class="hud-button"
+                    id="journalBtn" aria-haspopup="dialog" aria-controls="memoryJournal">
+
+                Journal
+
+            </button>
+
+            <a asp-page="/Index" data-confirm-exit="true" aria-haspopup="dialog"
+               class="hud-button">
+
+                Menu
+
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- ========================
+         INTERACTIVE BEDROOM
+    ========================= -->
+
+    <div class="room-viewport">
+
+        <section class="room-stage"
+                 aria-label="Interactive bedroom">
+
+            <img src="~/images/explore-room-bg.png"
+                 class="room-background"
+                 asp-append-version="true"
+                 alt="Explore the bedroom"
+                 draggable="false" />
+
+            <!-- Mission 01: About Me -->
+
+            <a asp-page="/Missions/AboutMe"
+               class="room-hotspot"
+               data-mission="about"
+               style="--x:43.6%; --y:40%;"
+               aria-label="About Me">
+
+                <span>1</span>
+                <small>About Me</small>
+
+            </a>
+
+            <!-- Mission 02: My Family -->
+
+            <a asp-page="/Missions/MyFamily"
+               class="room-hotspot"
+               data-mission="family"
+               style="--x:35.1%; --y:40%;"
+               aria-label="My Family">
+
+                <span>2</span>
+                <small>My Family</small>
+
+            </a>
+
+            <!-- Mission 03: My Suitor and I -->
+
+            <a asp-page="/Missions/LoveStory"
+               class="room-hotspot"
+               data-mission="boyfriend"
+               style="--x:41.5%; --y:28%;"
+               aria-label="My Suitor and I">
+
+                <span>3</span>
+                <small>My Suitor and I</small>
+
+            </a>
+
+            <!-- Mission 04: Places I've Been -->
+
+            <a asp-page="/Missions/Places"
+               class="room-hotspot"
+               data-mission="travel"
+               style="--x:25.9%; --y:19.5%;"
+               aria-label="Places I've Been">
+                <span>4</span>
+                <small>Places I've Been</small>
+            </a>
+
+            <!-- Mission 05: Education -->
+
+            <a asp-page="/Missions/Education"
+               class="room-hotspot"
+               data-mission="education"
+               style="--x:69%; --y:36%;"
+               aria-label="Education">
+                <span>5</span>
+                <small>Education</small>
+            </a>
+
+            <!-- Mission 06: Hobbies -->
+
+            <a asp-page="/Missions/Hobbies"
+               class="room-hotspot"
+               data-mission="hobbies"
+               style="--x:33%; --y:52%;"
+               aria-label="Hobbies and Favorites">
+
+                <span>6</span>
+                <small>Hobbies and Favorites</small>
+
+            </a>
+
+            <!-- Mission 07: Future Plans -->
+
+            <a asp-page="/Missions/Future"
+               class="room-hotspot"
+               data-mission="future"
+               style="--x:13%; --y:61%;"
+               aria-label="Dreams and Future Plans">
+
+                <span>7</span>
+                <small>Dreams and Future Plans</small>
+
+            </a>
+
+            <!-- Computer Assembly -->
+
+            <button type="button"
+                    class="room-hotspot special-hotspot"
+                    id="computerHotspot"
+                    data-url="@(Url.Page("/ComputerAssembly"))"
+                    style="--x:17%; --y:47%;"
+                    aria-label="Computer assembly">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     aria-hidden="true">
+
+                    <rect x="2" y="3"
+                          width="20" height="14"
+                          rx="2" />
+
+                    <path d="M12 17V22M7 22H17" />
+
+                </svg>
+
+                <small>Computer</small>
+
+            </button>
+
+            <!-- Locked Exit Door -->
+
+            <button type="button"
+                    class="room-hotspot special-hotspot"
+                    id="doorHotspot"
+                    data-url="@(Url.Page("/DoorLock"))"
+                    data-ending-url="@(Url.Page("/EscapeEnding"))"
+                    style="--x:47%; --y:45%;"
+                    aria-label="Locked exit door">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     aria-hidden="true">
+
+                    <rect x="4" y="10"
+                          width="16" height="12"
+                          rx="2" />
+
+                    <path d="M8 10V6
+                    A4 4 0 0 1 16 6V10" />
+
+                </svg>
+
+                <small>Locked Door</small>
+
+            </button>
+
+        </section>
+
+    </div>
+
+    <!-- ========================
+         HARDWARE INVENTORY
+    ========================= -->
+
+    <footer class="inventory-bar">
+
+        <div class="inventory-heading">
+
+            <h2>INVENTORY</h2>
+
+            <p>IT COMPONENTS</p>
+            <div class="inventory-time" title="Visible gameplay time, excluding the main menu and hidden tabs"><span>PLAY TIME</span> <strong id="roomPlayTime">00:00:00</strong></div>
+
+        </div>
+
+        <div class="inventory-items"
+             id="inventoryItems" data-image-base="@Url.Content("~/images/computer/")">
+
+            <!-- Generated by JavaScript -->
+
+        </div>
+
+    </footer>
+
+</main>
+
+<!-- ============================
+     TEMPORARY MISSION PREVIEW
+============================= -->
+
+<dialog id="missionModal"
+        class="room-dialog"
+        aria-labelledby="missionTitle">
+
+    <div class="mission-panel">
+
+        <button type="button"
+                class="mission-close"
+                id="closeMissionBtn"
+                aria-label="Close">
+            &times;
+        </button>
+
+        <p class="mission-label"
+           id="missionLabel">
+
+            MEMORY DISCOVERED
+
+        </p>
+
+        <h2 id="missionTitle"></h2>
+
+        <div class="mission-paper">
+
+            <h3 id="missionGame"></h3>
+
+            <p id="missionDescription"></p>
+
+        </div>
+
+        <p class="mission-reward"
+           id="missionReward"></p>
+
+        <button type="button"
+                class="menu-button mission-return"
+                id="returnRoomBtn">
+
+            BACK TO ROOM
+
+        </button>
+
+    </div>
+
+</dialog>
+
+<!-- Interactive Memory Journal -->
+<dialog id="memoryJournal" class="room-dialog journal-dialog" aria-labelledby="journalTitle">
+    <div class="journal-panel">
+        <button type="button" id="journalClose" class="mission-close" aria-label="Close memory journal" autofocus>&times;</button>
+        <header class="journal-heading">
+            <p class="journal-kicker">ROOM 01 / RECOVERED MEMORIES</p>
+            <h2 id="journalTitle">My Memory Journal</h2>
+            <p>Every memory has its place.</p>
+        </header>
+        <div class="journal-summary">
+            <div><strong id="journalCount">0 / 7</strong><span>Memories recovered</span></div>
+            <progress id="journalProgress" max="7" value="0" aria-label="Memories recovered"></progress>
+            <p id="journalObjective" role="status"></p>
+        </div>
+        <div id="journalEntries" class="journal-entries"></div>
+        <footer class="journal-actions">
+            <button type="button" id="journalReturn" class="journal-button">Back to Room</button>
+            <a asp-page="/PersonalProfile" id="journalProfile" class="journal-button journal-primary" hidden>Open Personal Archive &#8594;</a>
+        </footer>
+    </div>
+</dialog>
+
+@section BeforeAudio {
+    <script src="~/js/game-state.js" asp-append-version="true"></script>
+}
+
+@section Scripts {
+    <script src="~/js/explore-room.js" asp-append-version="true"></script>
+}

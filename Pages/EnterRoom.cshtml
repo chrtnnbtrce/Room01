@@ -1,0 +1,131 @@
+﻿@page
+@model Room01.Pages.EnterRoomModel
+
+@{
+    Layout = "_GameLayout";
+    ViewData["GameFontSet"] = "full";
+    ViewData["GamePreconnect"] = true;
+    ViewData["Title"] = "ROOM 01 - Enter the Room";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/enter-room.css" asp-append-version="true" />
+}
+
+<main class="enter-room-scene">
+
+    <!-- Doorway Background -->
+
+    <div class="doorway-background"></div>
+
+    <!-- Cinematic Gradient -->
+
+    <div class="doorway-overlay"></div>
+
+    <!-- Main Content -->
+
+    <section class="entry-content">
+
+        <!-- Game Branding -->
+
+        <header class="entry-brand">
+
+            <h1 class="game-title">
+                ROOM <span>01</span>
+            </h1>
+
+            <h2 class="game-subtitle">
+                Behind My Story
+            </h2>
+
+            <div class="title-underline"></div>
+
+        </header>
+
+        <!-- Scene Title -->
+
+        <div class="entry-heading">
+
+            <h2>ENTER THE ROOM</h2>
+
+            <p>STEP INTO MY PERSONAL SPACE</p>
+
+        </div>
+
+        <!-- Parchment Message -->
+
+        <article class="entry-letter">
+
+            <span class="entry-voice">
+                UNKNOWN VOICE
+            </span>
+
+            <h3>
+                "The story begins here..."
+            </h3>
+
+            <p>
+                Beyond this door lies a collection
+                of memories, moments, and stories
+                that make me who I am.
+            </p>
+
+            <p>
+                Take a step inside.
+                Everything is waiting to be discovered.
+            </p>
+
+        </article>
+
+        <!-- Enter Room Button -->
+
+        <a href="@Url.Content("~/ExploreRoom")"
+           class="menu-button enter-button"
+           id="enterRoomBtn">
+
+            <svg class="menu-icon"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 aria-hidden="true">
+
+                <path d="M3 22H21
+                M5 22V3H17V22
+                M5 3L12 1V22" />
+
+                <path d="M15 12H23
+                M20 9L23 12L20 15" />
+
+            </svg>
+
+            <span>ENTER ROOM</span>
+
+            <span aria-hidden="true">
+                &#9654;
+            </span>
+
+        </a>
+
+        <!-- Back Navigation -->
+
+        <a asp-page="/Introduction"
+           class="entry-back">
+
+            &#8592; Back to Introduction
+
+        </a>
+
+    </section>
+
+    <!-- Transition Effect -->
+
+    <div class="scene-transition"
+         id="sceneTransition"
+         aria-hidden="true"></div>
+
+</main>
+
+@section Scripts {
+    <script src="~/js/enter-room.js" asp-append-version="true"></script>
+}

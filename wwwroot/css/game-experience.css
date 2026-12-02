@@ -1,0 +1,136 @@
+﻿/* ROOM 01 — shared, non-blocking display enhancements. */
+.room01-fullscreen {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    border: 1px solid #a98656;
+    border-radius: 3px;
+    background: #251b12f5;
+    color: #e6c99d;
+    cursor: pointer;
+    box-shadow: 0 2px 9px #0005;
+}
+
+    .room01-fullscreen svg {
+        width: 21px;
+        height: 21px;
+        display: block;
+        pointer-events: none;
+    }
+
+    .room01-fullscreen:hover {
+        background: #483421;
+        border-color: #e3c08a;
+    }
+
+    .room01-fullscreen:focus-visible {
+        outline: 2px solid #f3d9ad;
+        outline-offset: 3px;
+    }
+
+    .room01-fullscreen[hidden] {
+        display: none !important;
+    }
+
+    .room01-fullscreen.is-floating {
+        position: fixed;
+        top: max(12px, env(safe-area-inset-top));
+        right: max(12px, env(safe-area-inset-right));
+        z-index: 20;
+    }
+
+.room01-experience-hud {
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+    .room01-experience-hud > .room01-fullscreen {
+        margin-inline-start: auto;
+    }
+
+.hud-actions.room01-experience-hud {
+    flex-wrap: nowrap;
+}
+
+    .hud-actions.room01-experience-hud > .room01-fullscreen {
+        margin-inline-start: 0;
+    }
+
+.room01-display-message {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9000;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    background: #251b12;
+    color: #e8cda6;
+    border: 1px solid #a98656;
+    padding: 12px 18px;
+    font: 14px/1.5 Georgia, serif;
+    text-align: center;
+    pointer-events: none;
+    box-shadow: 0 3px 20px #0008;
+}
+
+    .room01-display-message:empty {
+        display: none;
+    }
+
+@media (max-width: 600px) {
+    .room01-fullscreen {
+        width: 34px;
+        height: 34px;
+        padding: 6px;
+    }
+
+        .room01-fullscreen svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        .room01-fullscreen.is-floating {
+            top: 7px;
+            right: 7px;
+        }
+
+    .dynamic-menu-page .menu-content {
+        padding-top: 46px;
+    }
+
+    .hud-actions.room01-experience-hud {
+        gap: 5px;
+    }
+}
+
+.room01-access-denied .room01-fullscreen {
+    display: none !important;
+}
+
+/* ==============================
+   CONSISTENT MISSION HUD SPACING
+============================== */
+.room01-experience-hud:is(.about-hud, .family-hud, .love-hud, .travel-hud, .edu-hud, .hob-hud, .fut-hud) {
+    gap: 18px;
+}
+
+    .room01-experience-hud:is(.about-hud, .family-hud, .love-hud, .travel-hud, .edu-hud, .hob-hud, .fut-hud) > :nth-child(2) {
+        margin-inline-start: auto;
+        white-space: nowrap;
+    }
+
+    .room01-experience-hud:is(.about-hud, .family-hud, .love-hud, .travel-hud, .edu-hud, .hob-hud, .fut-hud) > .room01-fullscreen {
+        margin-inline-start: 0;
+    }
+
+@media (max-width: 600px) {
+    .room01-experience-hud:is(.about-hud, .family-hud, .love-hud, .travel-hud, .edu-hud, .hob-hud, .fut-hud) {
+        gap: 10px;
+    }
+}

@@ -1,0 +1,344 @@
+﻿html, body {
+    height: auto;
+    min-height: 100%;
+    overflow: auto;
+    color: #dfc39b;
+    font-family: Georgia,serif;
+    background: #140e09
+}
+
+[hidden] {
+    display: none !important
+}
+
+.door-scene {
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+    background: linear-gradient(#100c08a8,#100c08bc),url('../images/explore-room-bg.png') center/cover fixed
+}
+
+.door-hud {
+    max-width: 950px;
+    margin: 0 auto 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font: 600 12px 'Cinzel',Georgia,serif;
+    letter-spacing: 1px
+}
+
+    .door-hud a, .door-reference {
+        color: #dfc39b;
+        text-decoration: none
+    }
+
+        .door-hud a:hover, .door-reference:hover {
+            text-decoration: underline
+        }
+
+.door-panel {
+    max-width: 950px;
+    margin: auto;
+    padding: clamp(18px,4vw,44px);
+    border: 1px solid #9a754c;
+    outline: 1px solid #634a2e;
+    outline-offset: 5px;
+    background: repeating-linear-gradient(115deg,#e9bf8310 0,transparent 1px,transparent 5px),linear-gradient(135deg,#3b2a1b,#21180f 65%);
+    box-shadow: 0 16px 50px #0009;
+    text-align: center
+}
+
+.door-heading {
+    padding: 21px 12px;
+    background: linear-gradient(125deg,#f0d9b0,#c8a16d);
+    color: #392719;
+    box-shadow: 0 4px 10px #0004;
+    margin-bottom: 26px
+}
+
+    .door-heading small, .door-engraving, .door-success small {
+        font: 700 11px 'Cinzel',Georgia,serif;
+        letter-spacing: 2px
+    }
+
+    .door-heading h1 {
+        font: 700 clamp(24px,5vw,42px) 'Cinzel',Georgia,serif;
+        margin: 8px 0
+    }
+
+    .door-heading p {
+        font: clamp(25px,4vw,34px) 'Allura',cursive
+    }
+
+.door-instruction {
+    line-height: 1.6;
+    margin: 15px 0;
+    color: #d0b592
+}
+
+.door-mechanism {
+    width: min(100%,570px);
+    margin: 24px auto 14px;
+    position: relative;
+    padding-top: 100px
+}
+
+.door-shackle {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 46%;
+    height: 155px;
+    border: clamp(15px,3vw,25px) solid #a08056;
+    border-bottom: 0;
+    border-radius: 100px 100px 0 0;
+    box-shadow: inset 5px 5px 9px #0009,0 0 0 2px #33271a,0 5px 18px #0009;
+    transition: transform .65s ease
+}
+
+.door-metal {
+    position: relative;
+    border: 2px solid #c39a60;
+    border-radius: 13px;
+    padding: 28px 22px 24px;
+    background: repeating-linear-gradient(100deg,#f1d7a009 0 1px,transparent 1px 4px),linear-gradient(150deg,#a18053,#4e3924 36%,#3a2a1a 65%,#8f6b42);
+    box-shadow: inset 0 0 0 5px #2f2218,inset 0 0 0 7px #94744b,0 12px 25px #0008
+}
+
+.door-engraving {
+    color: #eed3a4;
+    text-shadow: 0 2px #281b10;
+    margin-bottom: 20px
+}
+
+.door-wheels {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: clamp(6px,2vw,15px);
+    max-width: 430px;
+    margin: auto
+}
+
+.door-wheel {
+    display: grid;
+    gap: 4px;
+    min-width: 0
+}
+
+    .door-wheel button {
+        border: 1px solid #9f7f52;
+        border-radius: 3px;
+        background: linear-gradient(#695039,#3c2b1b);
+        color: #f4d8a4;
+        font-size: 20px;
+        min-height: 36px;
+        cursor: pointer;
+        touch-action: manipulation
+    }
+
+        .door-wheel button:hover {
+            background: #8d6a44
+        }
+
+.door-letter {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 0;
+    border: 2px solid #2b2117;
+    border-radius: 4px;
+    background: linear-gradient(#322a20,#e4c58e 14%,#f0d9ac 48%,#b59158 85%,#51402a);
+    box-shadow: inset 0 0 5px #0007;
+    color: #271d12;
+    font: 700 clamp(26px,6vw,48px) 'Cinzel',Georgia,serif;
+    text-align: center;
+    text-transform: uppercase;
+    line-height: normal;
+    user-select: none;
+    cursor: default
+}
+
+.door-indicator {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+    font: 700 12px 'Cinzel',Georgia,serif;
+    letter-spacing: 2px
+}
+
+    .door-indicator i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #c17d56;
+        box-shadow: 0 0 8px #e38c55
+    }
+
+.door-mechanism.unlocked .door-shackle {
+    transform: translate(-50%,-32px) rotate(-12deg)
+}
+
+.door-mechanism.unlocked .door-indicator i {
+    background: #a9c28d;
+    box-shadow: 0 0 8px #a9c28d
+}
+
+.door-mechanism.invalid .door-metal {
+    animation: door-shake .28s ease
+}
+
+@keyframes door-shake {
+    25%,75% {
+        transform: translateX(-5px)
+    }
+
+    50% {
+        transform: translateX(5px)
+    }
+}
+
+.door-feedback {
+    min-height: 2.6em;
+    padding: 12px;
+    border: 1px solid #765a38;
+    background: #1b150f;
+    color: #d9be98;
+    line-height: 1.5
+}
+
+    .door-feedback.error {
+        color: #f1b49c
+    }
+
+    .door-feedback.ok {
+        color: #c3d8ae
+    }
+
+.door-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 18px 0
+}
+
+.door-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    max-width: 100%;
+    padding: 12px 20px;
+    color: #e4c9a2;
+    background: #342519;
+    border: 1px solid #96744b;
+    text-decoration: none;
+    font: 700 14px 'Cinzel',Georgia,serif;
+    text-align: center;
+    cursor: pointer
+}
+
+    .door-button.primary {
+        background: linear-gradient(#e8c99a,#c49c66);
+        color: #332317;
+        border-color: #ba945f
+    }
+
+    .door-button:hover {
+        filter: brightness(1.12)
+    }
+
+    .door-button:disabled, .door-wheel button:disabled {
+        opacity: .6;
+        cursor: default
+    }
+
+    .door-button:focus-visible, .door-wheel button:focus-visible, .door-letter:focus-visible, .door-reference:focus-visible {
+        outline: 2px solid #f0d5a7;
+        outline-offset: 3px
+    }
+
+.door-reference {
+    display: inline-block;
+    font-size: 14px;
+    margin-top: 7px
+}
+
+.door-notice, .door-success {
+    padding: 24px;
+    background: #211a13;
+    border: 1px solid #856442;
+    line-height: 1.7
+}
+
+.door-success {
+    background: linear-gradient(#28372a,#1f2a20);
+    border-color: #869b70;
+    color: #d3e3be
+}
+
+    .door-success h2, .door-notice h2 {
+        font: 700 clamp(22px,4vw,34px) 'Cinzel',Georgia,serif;
+        margin: 10px 0
+    }
+
+    .door-success .door-button, .door-notice .door-button {
+        margin-top: 20px
+    }
+
+.door-open-icon {
+    width: 76px;
+    margin: auto;
+    color: #b8cf9e
+}
+
+.door-note {
+    color: #b8c9a9;
+    font-size: 14px;
+    margin-top: 12px
+}
+
+@media(max-width:480px) {
+    .door-panel {
+        padding: 14px
+    }
+
+    .door-metal {
+        padding: 24px 15px
+    }
+
+    .door-engraving {
+        font-size: 9px;
+        letter-spacing: 1px
+    }
+
+    .door-mechanism {
+        padding-top: 75px
+    }
+
+    .door-shackle {
+        height: 120px
+    }
+
+    .door-hud {
+        font-size: 10px
+    }
+
+    .door-button {
+        font-size: 12px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .door-mechanism.invalid .door-metal {
+        animation: none
+    }
+
+    .door-shackle {
+        transition: none
+    }
+}

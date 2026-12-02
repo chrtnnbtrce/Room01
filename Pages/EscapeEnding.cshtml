@@ -1,0 +1,53 @@
+﻿@page
+@model Room01.Pages.EscapeEndingModel
+@{
+    Layout = "_GameLayout";
+    ViewData["Title"] = "ROOM 01 - Beyond the Door";
+    ViewData["GameFontSet"] = "compact";
+    ViewData["GameChallenge"] = "ending";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/escape-ending.css" asp-append-version="true" />
+}
+
+<main class="ending-scene">
+    <header class="ending-hud"><a asp-page="/ExploreRoom">&#8592; Back to room</a><span>ROOM 01 / EPILOGUE</span></header>
+    <section id="endingLocked" class="ending-panel ending-locked" hidden>
+        <h1>The door is still locked.</h1><p>Recover the memories, assemble and boot the computer, then unlock the door to see the ending.</p>
+        <a class="ending-button primary" asp-page="/ExploreRoom">Continue exploring</a>
+    </section>
+    <section id="endingFilm" class="ending-panel" hidden>
+        <header class="ending-heading"><small>THE FINAL CHAPTER</small><h1>Beyond the Door</h1><p>Every memory has led you here.</p></header>
+        <div id="endingStage" class="ending-stage" data-phase="0" aria-hidden="true">
+            <div class="ending-camera"><div class="ending-room"></div><div class="ending-doorway"><div class="ending-light"></div></div><div class="ending-spill"></div></div>
+            <div class="ending-vignette"></div><div class="ending-fade"></div>
+        </div>
+        <div class="ending-dialogue" aria-live="polite" aria-atomic="true"><small>UNKNOWN VOICE</small><p id="endingLine"></p></div>
+        <div class="ending-progress" aria-hidden="true"><span id="endingProgress"></span></div>
+        <div class="ending-actions"><button type="button" id="endingPause" class="ending-button">Pause</button><button type="button" id="endingSkip" class="ending-button">Skip cinematic &#9654;</button></div>
+    </section>
+    <section id="endingComplete" class="ending-panel ending-complete" hidden>
+        <div class="ending-seal" aria-hidden="true">&#10003;</div>
+        <small>ROOM 01 / STORY COMPLETE</small><h1 tabindex="-1" id="endingTitle">You have escaped.</h1><p class="ending-subtitle">Behind My Story</p>
+        <p>Thank you for taking the time to discover the memories that made me who I am. This room may be behind you now, but my story is still being written.</p>
+        <section class="ending-results" aria-label="Completion statistics">
+            <h2>Completion Statistics</h2>
+            <div class="ending-stats">
+                <div><strong id="endingPlayTime">—</strong><span>Total playing time</span></div>
+                <div><strong id="endingMissionCount">—</strong><span>Missions completed</span></div>
+                <div><strong id="endingComponentCount">—</strong><span>Components collected</span></div>
+            </div>
+            <p id="endingTimeNote" class="ending-time-note"></p>
+            <h3>Recovered Hardware</h3>
+            <div id="endingHardware" class="ending-hardware" data-image-base="@Url.Content("~/images/computer/")"></div>
+        </section>
+        <blockquote>Every suffering has a reason.</blockquote><p class="ending-signature">&#8212; Chretienne</p>
+        <div class="ending-actions"><button type="button" id="endingReplay" class="ending-button">Replay ending</button><a class="ending-button" asp-page="/Index">Main menu</a><a class="ending-button" asp-page="/ExploreRoom">Revisit my memories</a><a class="ending-button primary" asp-page="/PersonalProfile">Open my personal profile &#9654;</a></div>
+        <p class="ending-note">Your progress is saved. You can return to the room whenever you like.</p>
+    </section>
+</main>
+
+@section Scripts {
+    <script src="~/js/escape-ending.js" asp-append-version="true"></script>
+}

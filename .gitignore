@@ -1,0 +1,25 @@
+# Visual Studio files
+.vs/
+*.user
+*.suo
+
+# Build files
+[Bb]in/
+[Oo]bj/
+
+# Backup files
+*.zip
+*.rar
+*.7z
+
+# Temporary files
+*.tmp
+Thumbs.db
+.DS_Store
+
+# Sensitive configuration files
+.env
+.env.*
+*.pfx
+*.publishsettings
+*.pubxml.user

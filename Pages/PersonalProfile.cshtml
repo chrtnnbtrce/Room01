@@ -1,0 +1,59 @@
+﻿@page
+@model Room01.Pages.PersonalProfileModel
+@{
+    Layout = "_GameLayout";
+    ViewData["Title"] = "ROOM 01 - The Autobiography of Me";
+    ViewData["GameFontSet"] = "compact";
+    ViewData["GameChallenge"] = "profile";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/personal-profile.css" asp-append-version="true" />
+}
+<main class="profile-scene" id="profileScene">
+    <header class="prof-hud">
+        <a asp-page="/ExploreRoom">&#8592; Back to room</a>
+        <span>ROOM 01 / THE PERSONAL ARCHIVE</span>
+        <a asp-page="/Index">Main menu</a>
+    </header>
+    <section class="prof-locked" id="profileLocked" hidden>
+        <small>PERSONAL ARCHIVE / LOCKED</small>
+        <h1>One last chapter awaits.</h1>
+        <p>Complete the seven missions, rebuild the computer, unlock the door and finish the cinematic ending to access this profile.</p>
+        <a class="prof-button" asp-page="/ExploreRoom">Continue exploring &#9654;</a>
+    </section>
+    <div class="prof-book-shell" id="profileContent" hidden>
+        <header class="prof-book-heading">
+            <small>PERSONAL ARCHIVE — UNLOCKED</small>
+            <h1>The Autobiography of Me.</h1>
+            <p>Seven memories. One story. Still being written.</p>
+        </header>
+        <div id="profileChapters" class="prof-book" role="region" aria-label="Personal autobiography"
+             data-images="@Url.Content("~/images/")"
+             data-about="@Url.Page("/Missions/AboutMe")" data-family="@Url.Page("/Missions/MyFamily")"
+             data-suitor="@Url.Page("/Missions/LoveStory")" data-travel="@Url.Page("/Missions/Places")"
+             data-education="@Url.Page("/Missions/Education")" data-hobbies="@Url.Page("/Missions/Hobbies")"
+             data-future="@Url.Page("/Missions/Future")">
+            <div class="prof-book-pages" id="profPages"></div>
+        </div>
+        <nav class="prof-pagination" aria-label="Book navigation">
+            <button type="button" class="prof-button" id="profPrev">&#8592; Previous page</button>
+            <div class="prof-page-control"><span id="profPage" aria-live="polite"></span><button type="button" id="profContents" class="prof-contents-button">Back to opening</button></div>
+            <button type="button" class="prof-button" id="profNext">Next page &#8594;</button>
+        </nav>
+        <footer class="prof-footer">
+            <span><strong id="profMemoryCount">—</strong> memories · <strong id="profComponentCount">—</strong> components · <strong id="profPlayTime">—</strong> <span id="profTimeNote" hidden>(recorded portion)</span></span>
+            <a asp-page="/EscapeEnding">View ending</a>
+        </footer>
+        <p id="profileError" role="status" hidden>Some archive photographs could not be loaded. You can still read the chapters.</p>
+    </div>
+</main>
+@section DataScripts {
+    <script src="~/js/family-data.js" asp-append-version="true"></script>
+    <script src="~/js/love-story-data.js" asp-append-version="true"></script>
+    <script src="~/js/places-data.js" asp-append-version="true"></script>
+    <script src="~/js/education-data.js" asp-append-version="true"></script>
+    <script src="~/js/future-data.js" asp-append-version="true"></script>
+}
+@section Scripts {
+    <script src="~/js/personal-profile.js" asp-append-version="true"></script>
+}

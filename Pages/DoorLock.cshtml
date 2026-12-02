@@ -1,0 +1,43 @@
+﻿@page
+@model Room01.Pages.DoorLockModel
+@{
+    Layout = "_GameLayout";
+    ViewData["Title"] = "ROOM 01 - The Final Lock";
+    ViewData["GameFontSet"] = "compact";
+    ViewData["GameChallenge"] = "door";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/door-lock.css" asp-append-version="true" />
+}
+
+<main class="door-scene">
+    <header class="door-hud"><a asp-page="/ExploreRoom">&#8592; Back to room</a><span>FINAL CHALLENGE / 03</span></header>
+    <section class="door-panel">
+        <header class="door-heading"><small>THE LAST PIECE OF THE STORY</small><h1>The Final Lock</h1><p>Every memory has brought you to this moment.</p></header>
+        <section id="doorLocked" class="door-notice" hidden><h2>Access denied</h2><p id="doorReason"></p><a class="door-button primary" asp-page="/ExploreRoom">Continue exploring</a></section>
+        <section id="doorChallenge" hidden>
+            <p class="door-instruction">Set the four letter wheels to the access code recovered from the computer.</p>
+            <form id="doorForm" autocomplete="off">
+                <div class="door-mechanism" id="doorMechanism">
+                    <div class="door-shackle" aria-hidden="true"></div><div class="door-metal">
+                    <div class="door-engraving">ROOM 01 / ACCESS CONTROL</div>
+                    <div id="doorWheels" class="door-wheels" role="group" aria-label="Four-letter combination"></div>
+                    <div class="door-indicator"><i aria-hidden="true"></i><span id="doorIndicator">LOCKED</span></div>
+                </div>
+            </div>
+            <p class="door-instruction">Use the ▲ and ▼ buttons to rotate each wheel. When all four letters match the code, select Unlock Door.</p>
+            <p id="doorFeedback" class="door-feedback" role="status" aria-live="polite">Awaiting combination.</p>
+            <div class="door-actions"><button class="door-button" type="button" id="doorClear">Reset wheels</button><button class="door-button primary" type="submit">Unlock door &#9654;</button></div>
+        </form><a class="door-reference" asp-page="/ComputerBoot">Forgot the code? Return to the computer.</a>
+    </section>
+    <section id="doorSuccess" class="door-success" hidden>
+        <svg class="door-open-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="15" y="29" width="34" height="29" rx="4" /><path d="M23 29V17a11 11 0 0 1 22 0" /><path d="m25 43 5 5 10-12" /></svg>
+        <small>ACCESS GRANTED</small><h2 id="doorSuccessTitle" tabindex="-1">The door is unlocked.</h2><p>Seven memories. Seven components. One story brought back to life.</p><p class="door-note">Your progress has been saved. The final chapter awaits beyond the door.</p><a class="door-button primary" asp-page="/EscapeEnding">Open the door &#9654;</a>
+    </section>
+</section>
+</main>
+
+@section Scripts {
+    <script src="~/js/door-lock.js" asp-append-version="true"></script>
+}

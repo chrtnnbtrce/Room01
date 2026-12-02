@@ -1,0 +1,327 @@
+﻿/* ==============================
+   ENTER ROOM SCENE
+============================== */
+
+.enter-room-scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: #130e0a;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    align-items: safe center;
+    justify-content: flex-end;
+}
+
+/* ==============================
+   DOORWAY BACKGROUND
+============================== */
+
+.doorway-background {
+    position: fixed;
+    inset: 0;
+    width: 65%;
+    background-image: url('../images/enter-room-bg.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    animation: doorwayEntrance 1.8s ease-out both;
+}
+
+/* ==============================
+   CINEMATIC GRADIENT
+============================== */
+
+.doorway-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient( to right, transparent 25%, rgba(19, 14, 10, 0.10) 40%, rgba(19, 14, 10, 0.75) 57%, #130e0a 70% );
+    pointer-events: none;
+}
+
+/* ==============================
+   ENTRY CONTENT
+============================== */
+
+.entry-content {
+    position: relative;
+    z-index: 2;
+    width: 42%;
+    max-width: 650px;
+    margin-right: 5%;
+    padding: 25px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: entryContentEntrance 1.3s ease-out both;
+}
+
+/* ==============================
+   GAME BRANDING
+============================== */
+
+.entry-brand {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+    .entry-brand .game-title {
+        font-size: clamp(32px, 4.5vw, 80px);
+        letter-spacing: -2px;
+    }
+
+    .entry-brand .game-subtitle {
+        font-size: clamp(26px, 3vw, 55px);
+    }
+
+    .entry-brand .title-underline {
+        margin-bottom: 12px;
+    }
+
+/* ==============================
+   SCENE HEADING
+============================== */
+
+.entry-heading {
+    margin-bottom: 25px;
+}
+
+    .entry-heading h2 {
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: clamp(24px, 2.7vw, 45px);
+        font-weight: 700;
+        color: #dfc5a2;
+    }
+
+    .entry-heading p {
+        margin-top: 8px;
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: clamp(9px, 0.8vw, 14px);
+        letter-spacing: 3px;
+        color: #bda484;
+    }
+
+/* ==============================
+   PARCHMENT MESSAGE
+============================== */
+
+.entry-letter {
+    position: relative;
+    width: 100%;
+    padding: 28px 32px;
+    text-align: left;
+    background: radial-gradient( ellipse at 40% 30%, rgba(255, 235, 192, 0.55), transparent 70% ), repeating-linear-gradient( 115deg, rgba(100, 65, 25, 0.035) 0px, transparent 2px, transparent 5px ), linear-gradient( 135deg, #c6a171, #e7cda5 50%, #b78d5b );
+    color: #302014;
+    box-shadow: inset 0 0 40px rgba(89, 50, 20, 0.3);
+    clip-path: polygon( 2% 1%, 12% 3%, 25% 0%, 40% 2%, 55% 0%, 70% 3%, 85% 1%, 97% 3%, 100% 15%, 98% 30%, 100% 48%, 98% 65%, 99% 82%, 97% 98%, 80% 96%, 65% 100%, 50% 97%, 35% 99%, 20% 97%, 2% 99%, 0% 85%, 2% 65%, 0% 45%, 2% 25% );
+}
+
+/* ==============================
+   UNKNOWN VOICE LABEL
+============================== */
+
+.entry-voice {
+    display: inline-block;
+    padding: 8px 16px;
+    margin-bottom: 16px;
+    background: #4b3020;
+    color: #ead0aa;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transform: rotate(-1deg);
+}
+
+/* ==============================
+   LETTER TEXT
+============================== */
+
+.entry-letter h3 {
+    font-family: Georgia, serif;
+    font-size: clamp(20px, 1.8vw, 28px);
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.entry-letter p {
+    font-family: Georgia, serif;
+    font-size: clamp(16px, 1.2vw, 20px);
+    line-height: 1.65;
+    margin-bottom: 12px;
+}
+
+    .entry-letter p:last-child {
+        margin-bottom: 0;
+    }
+
+/* ==============================
+   ENTER BUTTON
+============================== */
+
+.enter-button {
+    width: 80%;
+    max-width: 440px;
+    min-height: 65px;
+    margin-top: 30px;
+    font-size: clamp(17px, 1.6vw, 25px);
+    text-decoration: none;
+}
+
+/* ==============================
+   BACK TO INTRODUCTION
+============================== */
+
+.entry-back {
+    margin-top: 20px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-style: italic;
+    color: #c5ae90;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+    .entry-back:hover {
+        color: #f0d5af;
+        text-decoration: underline;
+    }
+
+/* ==============================
+   SCENE TRANSITION
+============================== */
+
+.scene-transition {
+    position: fixed;
+    inset: 0;
+    background: #080604;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100;
+    transition: opacity 0.9s ease;
+}
+
+    .scene-transition.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+/* ==============================
+   CINEMATIC ANIMATIONS
+============================== */
+
+@keyframes doorwayEntrance {
+    from {
+        opacity: 0;
+        transform: scale(1.035);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes entryContentEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+
+    .enter-room-scene {
+        justify-content: center;
+        align-items: safe center;
+    }
+
+    .doorway-background {
+        width: 100%;
+        background-position: center;
+    }
+
+    .doorway-overlay {
+        background: rgba(19, 14, 10, 0.72);
+    }
+
+    .entry-content {
+        width: 90%;
+        margin-right: 0;
+        padding: 25px 0;
+    }
+
+    .entry-brand .game-title {
+        font-size: clamp(30px, 9vw, 58px);
+    }
+
+    .entry-brand .game-subtitle {
+        font-size: 38px;
+    }
+
+    .entry-heading h2 {
+        font-size: 28px;
+    }
+
+    .entry-heading p {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .entry-letter {
+        padding: 24px;
+    }
+
+    .enter-button {
+        width: 90%;
+        min-height: 55px;
+    }
+}
+
+@media (max-height: 750px) and (min-width: 769px) {
+
+    .entry-brand {
+        margin-bottom: 5px;
+    }
+
+        .entry-brand .game-title {
+            font-size: clamp(30px, 4vw, 60px);
+        }
+
+    .entry-heading {
+        margin-bottom: 15px;
+    }
+
+    .entry-letter {
+        padding: 20px 25px;
+    }
+
+    .enter-button {
+        margin-top: 20px;
+        min-height: 52px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .doorway-background,
+    .entry-content {
+        animation: none;
+    }
+
+    .scene-transition {
+        transition: none;
+    }
+}

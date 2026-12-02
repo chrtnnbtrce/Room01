@@ -1,0 +1,265 @@
+﻿<!-- ==============================
+     HOW TO PLAY PARTIAL VIEW
+============================== -->
+
+<dialog id="howToPlayModal"
+        class="game-dialog"
+        aria-labelledby="guideTitle">
+
+    <div class="guide-panel">
+
+        <!-- Close Button -->
+        <button type="button"
+                class="close-modal"
+                id="closeHowToPlayBtn"
+                aria-label="Close instructions">
+            &times;
+        </button>
+
+        <!-- Header -->
+        <div class="guide-header">
+
+            <h2 id="guideTitle">HOW TO PLAY</h2>
+
+            <p>GAME GUIDE &amp; INSTRUCTIONS</p>
+
+        </div>
+
+        <!-- Guide Content -->
+        <div class="guide-content">
+
+            <!-- Left Section -->
+            <div class="guide-left">
+
+                <!-- Polaroid Photograph -->
+                <div class="guide-polaroid">
+
+                    <img src="~/images/main-menu-bg.png"
+                         alt="Room 01 bedroom" />
+
+                    <h3>Your Goal</h3>
+
+                </div>
+
+                <!-- Goal Description -->
+                <div class="goal-paper">
+
+                    <p>
+                        Explore my room, uncover my story,
+                        collect the seven computer components,
+                        assemble the PC, and escape.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Right Section -->
+            <div class="guide-steps">
+
+                <!-- Step 1: Explore -->
+                <div class="guide-step">
+
+                    <div class="guide-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="currentColor"
+                             aria-hidden="true">
+                            <path d="M3 2L21 13L13 14L9 22Z" />
+                        </svg>
+
+                    </div>
+
+                    <div class="guide-description">
+
+                        <h3>EXPLORE</h3>
+
+                        <p>
+                            Click on interactive objects around
+                            the room to discover my story and
+                            unlock mini-games.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Step 2: Play -->
+                <div class="guide-step">
+
+                    <div class="guide-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             aria-hidden="true">
+
+                            <path d="M6 6H18C20 6 21 8 22 12
+                            L23 16C24 20 20 21 18 18
+                            L15 15H9L6 18
+                            C4 21 0 20 1 16
+                            L2 12C3 8 4 6 6 6Z" />
+
+                            <path d="M7 9V15M4 12H10" />
+
+                            <circle cx="17" cy="10" r="1" />
+                            <circle cx="20" cy="13" r="1" />
+
+                        </svg>
+
+                    </div>
+
+                    <div class="guide-description">
+
+                        <h3>PLAY</h3>
+
+                        <p>
+                            Complete seven different mini-games in order:
+                            About Me, My Family, My Suitor and I,
+                            Places I've Been, Education,
+                            Hobbies, and Future Plans. Each completed mission unlocks the next. Revisit or replay recovered memories at any time.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Step 3: Collect -->
+                <div class="guide-step">
+
+                    <div class="guide-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             aria-hidden="true">
+
+                            <rect x="5" y="5"
+                                  width="14" height="14"
+                                  rx="1" />
+
+                            <rect x="9" y="9"
+                                  width="6" height="6" />
+
+                            <path d="M8 1V5M12 1V5M16 1V5
+                            M8 19V23M12 19V23M16 19V23
+                            M1 8H5M1 12H5M1 16H5
+                            M19 8H23M19 12H23M19 16H23" />
+
+                        </svg>
+
+                    </div>
+
+                    <div class="guide-description">
+
+                        <h3>COLLECT</h3>
+
+                        <p>
+                            Win a computer component after
+                            completing each mini-game and
+                            add it to your inventory.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Step 4: Assemble -->
+                <div class="guide-step">
+
+                    <div class="guide-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             aria-hidden="true">
+
+                            <rect x="2" y="3"
+                                  width="20" height="14"
+                                  rx="2" />
+
+                            <path d="M12 17V22M7 22H17" />
+
+                        </svg>
+
+                    </div>
+
+                    <div class="guide-description">
+
+                        <h3>ASSEMBLE</h3>
+
+                        <p>
+                            Once you've collected all seven
+                            components, build the PC by placing
+                            each part in the correct slot. Tighten the screws and lock the CPU lever and memory clips before powering on.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Step 5: Escape -->
+                <div class="guide-step">
+
+                    <div class="guide-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+
+                            <path d="M3 22H21
+                            M5 22V3H17V22
+                            M5 3L12 1V22" />
+
+                            <path d="M15 12H23
+                            M20 9L23 12L20 15" />
+
+                        </svg>
+
+                    </div>
+
+                    <div class="guide-description">
+
+                        <h3>ESCAPE</h3>
+
+                        <p>
+                            Boot the system, discover the final
+                            password, and unlock the door
+                            to escape my room.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="guide-footer">
+
+            <button type="button"
+                    class="menu-button guide-confirm"
+                    id="gotItBtn">
+
+                <span>GOT IT!</span>
+
+                <span aria-hidden="true">&#9654;</span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
